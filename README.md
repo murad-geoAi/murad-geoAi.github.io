@@ -154,3 +154,17 @@ git push
 `.nojekyll` is required — without it GitHub Pages runs the files through Jekyll,
 which ignores directories beginning with an underscore and can rewrite content
 unexpectedly.
+
+## Hospital access research lab
+
+The primary embedded demo is `demos/hospital-access.html`, styled by
+`hospital-access.css` and driven by `hospital-access.js`. Its deterministic,
+fully synthetic network model lives in `hospital-access-model.js` and can also
+be required from Node for verification. It uses multi-source Dijkstra routing
+after depth-based road closures and an optional facility outage. No real
+Louisiana results or operational predictions are implied. The older spatial
+validation demo remains available through a secondary link.
+
+Verify the access model with `node scripts/test-hospital-access.cjs`. The checks
+cover 588 flood/outage scenarios and compare shortest paths against an
+independent Floyd–Warshall calculation.

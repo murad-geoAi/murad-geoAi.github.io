@@ -680,3 +680,6 @@ main > section:last-of-type { padding-bottom: 2.5rem; }
   .links a { border: 0; color: #000; }
   a { color: #000; text-decoration: underline; }
 }
+
+/* The research lab contains its own responsive controls and methods panel. */
+.demo-frame.access-demo-frame iframe { height: 1100px; }
