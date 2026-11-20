@@ -316,6 +316,32 @@ main > section:last-of-type { padding-bottom: 2.5rem; }
 
 /* ------------------------------- news ------------------------------- */
 
+.news-feature {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+.news-feature-photo { margin: 0; }
+.news-feature-photo img { width: 100%; height: auto; }
+.news-feature-photo a { display: block; }
+.news-feature-photo a:focus-visible { outline-offset: -4px; }
+.news-feature-photo figcaption {
+  padding: .75rem 1.25rem 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+.news-feature-copy { padding: 1.25rem; }
+.news-feature-label {
+  margin: 0 0 .5rem;
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.news-feature-copy h3 { margin: 0 0 .75rem; font-size: var(--text-lg); line-height: 1.35; }
+.news-feature-copy > p:last-child { margin: 0; }
+
 .news-list { list-style: none; margin: 0; padding: 0; }
 
 .news-list li {

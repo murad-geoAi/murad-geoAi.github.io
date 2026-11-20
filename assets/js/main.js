@@ -16,6 +16,10 @@
 
 const NEWS = [
   {
+    date: 'Nov 2026',
+    html: '<strong>Third place</strong> for <a href="#hospital-access-award">Flood Disruption to Hospital Access in Louisiana</a>, mapping flood impacts on hospital access statewide.'
+  },
+  {
     date: 'Aug 2026',
     html: 'Started my PhD in River-Coastal Science and Engineering at Tulane University, ' +
           'joining the Hydroinformatics Lab as a Graduate Research Assistant.'
