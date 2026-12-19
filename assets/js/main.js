@@ -98,6 +98,26 @@ const ME = 'Golam Murad';
 const PUBLICATIONS = [
   {
     year: 2026,
+    title: 'Flood Impacts on Essential Facilities and Access to Services in Louisiana',
+    authors: [ME, 'Omer Mermer', 'Ibrahim Demir'],
+    venue: 'EarthArXiv preprint',
+    links: {
+      paper: 'https://eartharxiv.org/repository/view/16820/',
+      doi: 'https://doi.org/10.31223/X5BK0C'
+    },
+    bibtex:
+`@misc{murad2026louisiana,
+  title     = {Flood Impacts on Essential Facilities and Access to Services in Louisiana},
+  author    = {Murad, Golam and Mermer, Omer and Demir, Ibrahim},
+  year      = {2026},
+  publisher = {EarthArXiv},
+  doi       = {10.31223/X5BK0C},
+  note      = {Preprint}
+}`
+  },
+
+  {
+    year: 2026,
     title: 'Spatial Sparsity-Aware Explainable Deep Learning-Based Landslide Susceptibility ' +
            'Mapping: Application to a Hill District, Bangladesh',
     authors: [ME, 'Md. Aftabur Rahman', 'Hideaki Yasuhara'],
