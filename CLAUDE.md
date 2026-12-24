@@ -113,7 +113,7 @@ the top of the file.
 ## Design system
 
 Dark theme, "river at night": silt-black page, warm paper-coloured ink, and one
-accent, floodwater blue. **Dark-only**, at the site owner's request (Dec 2026);
+accent, floodwater blue (plus yellow for the paper icons). **Dark-only**, at the site owner's request (Dec 2026);
 it replaced the earlier cream/clay light theme described in `REDESIGN-PLAN.md`.
 The *ideas* came from claude.dev's blog (dark mode, dot-matrix art, mono + sans
 pairing, hairlines, square corners). The owner explicitly does not want a copy
@@ -145,7 +145,9 @@ white, and the nav's `mask-image` stops.
 - `--ink` `#ECEBE3` headings/links, `--ink-soft` `#C5C6BC` body,
   `--ink-muted` `#A3A69A` dates and captions.
 - `--accent` / `--focus` `#8CC7D9`: the only accent, safe for text. It means
-  water, "you are here", hover/focus, or a paper's status. Don't add a second hue.
+  water, "you are here", hover/focus, or a paper's status.
+- `--icon` `#E6C15A`: lamp yellow, for the paper icons only. The owner asked for
+  it because they didn't like the icons in blue. Don't add a third hue.
 - `--sans` Schibsted Grotesk and `--mono` JetBrains Mono, both OFL, self-hosted
   in `assets/fonts/` (Latin subset). Still **nothing from Google Fonts or any
   CDN**. Mono is for dates, repo names and code only.

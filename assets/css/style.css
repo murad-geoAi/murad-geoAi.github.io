@@ -14,6 +14,7 @@
      #C5C6BC  ink-soft    — body text              — 10.7:1 on bg
      #A3A69A  ink-muted   — dates, captions, meta  —  7.4:1 on bg
      #8CC7D9  accent      — safe for text          —  9.9:1 on bg
+     #E6C15A  icon        — paper icons only       —  9.8:1 on surface
    ========================================================================= */
 
 @font-face {
@@ -40,6 +41,7 @@
   --ink-soft:    #C5C6BC;
   --ink-muted:   #A3A69A;
   --accent:      #8CC7D9;
+  --icon:        #E6C15A;
   --focus:       #8CC7D9;
 
   --measure: 42rem;       /* readable column for prose */
@@ -291,7 +293,7 @@ a:hover .icon { stroke: currentColor; }
 .pub-teaser { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
 
 /* pixel-icon tile: the default for every paper */
-.pub-tile { display: grid; place-items: center; max-width: 9rem; color: var(--accent); }
+.pub-tile { display: grid; place-items: center; max-width: 9rem; color: var(--icon); }
 .pub-tile svg { width: 42%; height: auto; aspect-ratio: 16 / 14; fill: currentColor; shape-rendering: crispEdges; }
 
 .pub-title { margin-bottom: .45rem; font-size: var(--text-lg); line-height: 1.35; }
@@ -457,7 +459,7 @@ a:hover .icon { stroke: currentColor; }
   :root {
     color-scheme: light;
     --bg: #FFF; --surface: #FFF; --border: #BBB; --border-firm: #777;
-    --ink: #000; --ink-soft: #000; --ink-muted: #333; --accent: #000;
+    --ink: #000; --ink-soft: #000; --ink-muted: #333; --accent: #000; --icon: #000;
   }
   .site-nav, .hero-art, .toggle-more, .pub-actions, .skip-link, .demo-frame, .demo-actions { display: none; }
   .js [data-reveal] { opacity: 1; }
