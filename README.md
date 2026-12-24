@@ -15,8 +15,7 @@ framework. What is in the repository is exactly what GitHub Pages serves.
 │   ├── css/style.css       all styling; CSS variables at the top
 │   ├── js/main.js          NEWS and PUBLICATIONS data + all interactions
 │   ├── img/
-│   │   ├── avatar.webp     330×330 head-and-shoulders crop for the header (served first)
-│   │   ├── avatar.jpg      same crop (fallback)
+│   │   ├── portrait.svg    dotted hero portrait (scripts/make_dot_portrait.py)
 │   │   ├── profile.jpg     600×600 full photo, used as the social-preview image
 │   │   ├── favicon.svg
 │   │   └── teasers/        per-paper images: foo.jpg + foo-480.webp + foo-960.webp

@@ -152,10 +152,8 @@ main { padding-bottom: 5rem; min-width: 0; }
   display: grid;
   gap: 1.75rem;
   padding-top: 2.5rem;
-  padding-bottom: calc(var(--art-h) * .9);   /* text stays above the highest peak */
+  padding-bottom: calc(var(--art-h) * 1.42);   /* phones: text sits above the portrait */
 }
-
-.avatar { display: block; width: 7rem; }
 
 .hero h1 { margin-bottom: 1.25rem; }
 .tagline { max-width: 36rem; font-size: var(--text-lg); line-height: 1.55; }
@@ -175,6 +173,12 @@ main { padding-bottom: 5rem; min-width: 0; }
 }
 a:hover .icon { stroke: currentColor; }
 
+/* The portrait (scripts/make_dot_portrait.py) shares the landscape's lattice:
+   198 rows at a third of its cell size. It stands in front of the hills, and the
+   drifting water passes in front of it. */
+.hero-art .wrap { position: relative; height: 100%; }
+.hero-portrait { position: absolute; right: var(--gutter); bottom: 0; width: auto; max-width: none; height: calc(var(--art-h) * 198 / 144); }
+
 /* Two dot-matrix layers from scripts/make_dot_art.py. The water drifts one
    dot cell at a time; its pattern repeats every 100 of the art's 48-row
    cells, hence 100/48. */
@@ -184,13 +188,17 @@ a:hover .icon { stroke: currentColor; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../img/land.svg") 62% 0 / auto 100% repeat-x;
+  background: url("../img/land.svg") 0 0 / auto 100% repeat-x;
 }
-.hero-art::before { opacity: .62; }
+/* Anchored to the portrait's side of the layout so the hospital always stands
+   just left of it. The max() is the page margin on wide screens. */
+.hero-art::before {
+  background-position-x: right calc(max(0px, (100vw - var(--page)) / 2 - var(--gutter)) + var(--gutter) - var(--art-h) * .19);
+  opacity: .62;
+}
 .hero-art::after {
   right: calc(var(--art-h) * -100 / 48);
   background-image: url("../img/water.svg");
-  background-position-x: 0;
   animation: drift 90s steps(100) infinite;
 }
 @keyframes drift { to { transform: translateX(calc(var(--art-h) * -100 / 48)); } }
@@ -383,12 +391,12 @@ a:hover .icon { stroke: currentColor; }
 /* ============================ 768px and up ============================ */
 
 @media (min-width: 48em) {
-  :root { --gutter: 2.5rem; --art-h: 21rem; }
+  :root { --gutter: 2.5rem; --art-h: 17rem; }
 
   .btn, .links a, .pub-actions .btn { min-height: 2.5rem; }
 
-  .hero-inner { grid-template-columns: 1fr auto; align-items: start; gap: 3rem; padding-top: 4.5rem; }
-  .avatar { order: 1; width: 12.5rem; }
+  .hero-inner { padding-top: 4.5rem; }
+  .hero-text { max-width: 36rem; }
 
   .news-feature { grid-template-columns: 1.15fr 1fr; }
   .news-feature-photo { padding-bottom: .9rem; }
@@ -403,6 +411,11 @@ a:hover .icon { stroke: currentColor; }
 /* ============================ 1024px and up ============================ */
 
 @media (min-width: 64em) {
+  :root { --art-h: 21rem; }
+
+  /* portrait beside the text, so the text only has to clear the highest peak */
+  .hero-inner { padding-bottom: calc(var(--art-h) * .9); }
+
   main > section, main > section:first-child { padding-top: 5rem; }
 
   .page { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4.5rem; }
