@@ -115,7 +115,7 @@ the top of the file.
 ## Design system
 
 Dark theme, "river at night": silt-black page, warm paper-coloured ink, and one
-accent, floodwater blue (plus lamp yellow, see `--icon`). **Dark-only**, at the site owner's request (Dec 2026);
+accent, floodwater blue (plus soft orange, see `--icon`). **Dark-only**, at the site owner's request (Dec 2026);
 it replaced the earlier cream/clay light theme described in `REDESIGN-PLAN.md`.
 The *ideas* came from claude.dev's blog (dark mode, dot-matrix art, mono + sans
 pairing, hairlines, square corners). The owner explicitly does not want a copy
@@ -131,7 +131,8 @@ Three signature pieces, all from the owner's field. Keep everything else quiet:
 - **Hero portrait**: `assets/img/portrait.svg`, the owner's photo redrawn as dots
   on the landscape's lattice by `scripts/make_dot_portrait.py` (needs Pillow and
   numpy), dissolving into the hills and the water. The owner asked for it to read
-  as part of the background, so don't put it back in a box.
+  as part of the background, so don't put it back in a box. Keep it in ink only:
+  a yellow shirt was tried and rejected.
 - **Staff-gauge nav**: from 64em the section nav is a river staff gauge whose
   water level (`--read`, set by `wireGauge()` in `main.js`) follows reading
   progress. Below 64em it is a sticky horizontal strip.
@@ -148,9 +149,8 @@ white, and the nav's `mask-image` stops.
   `--ink-muted` `#A3A69A` dates and captions.
 - `--accent` / `--focus` `#8CC7D9`: the only accent, safe for text. It means
   water, "you are here", hover/focus, or a paper's status.
-- `--icon` `#E6C15A`: lamp yellow, for the paper and skill icons, the shirt in the
-  portrait, and whatever still works in the lab. The owner asked for it. Don't
-  add a third hue.
+- `--icon` `#E58B62`: soft orange, for the paper icons and whatever still works in the
+  lab. The owner chose orange over blue and yellow. Don't add a third hue.
 - `--sans` Schibsted Grotesk and `--mono` JetBrains Mono, both OFL, self-hosted
   in `assets/fonts/` (Latin subset). Still **nothing from Google Fonts or any
   CDN**. Mono is for dates, repo names and code only.
@@ -175,9 +175,9 @@ preprint, so keep them in step with the paper. After changing `model.js` run
 
 ## Skills
 
-Each entry in `#skills` is a current capability with its tools and a link to proof.
-Add a tool only if a paper or public repo uses it. The owner had the unrelated
-engineering packages (PLAXIS, Abaqus, ETABS, AutoCAD) taken out.
+`#skills` is a compact word list, one row per area. The owner rejected a longer
+version with sentences and icons. The unrelated engineering packages (PLAXIS,
+Abaqus, ETABS, AutoCAD) were taken out at their request.
 
 ## Regenerating the demo map
 

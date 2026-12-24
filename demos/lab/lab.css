@@ -5,8 +5,8 @@
   --bg: #131512; --surface: #1A1D19; --border: #2C302A; --border-firm: #757A6E;
   --ink: #ECEBE3; --ink-soft: #C5C6BC; --ink-muted: #A3A69A;
   --accent: #8CC7D9;                       /* water, focus */
-  --lamp: #E6C15A;                         /* what still works: == --icon */
-  --lamp-low: #97803F; --lamp-out: #565C52; /* late, cut off */
+  --lamp: #E58B62;                         /* what still works: == --icon */
+  --lamp-low: #9A6048; --lamp-out: #565C52; /* late, cut off */
   --edge: 1.5rem;
 }
 * { box-sizing: border-box; }

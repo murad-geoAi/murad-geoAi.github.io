@@ -23,7 +23,8 @@ framework. What is in the repository is exactly what GitHub Pages serves.
 │   ├── cv/golam-murad-cv.pdf
 │   └── vendor/leaflet/     Leaflet 1.9.4, self-hosted — the demo makes no CDN calls
 ├── demos/
-│   └── spatial-cv-demo.html  generated map embedded in the #demo section
+│   ├── lab/                research lab embedded in the #demo section
+│   └── spatial-cv-demo.html  generated map linked from the #demo section
 ├── scripts/                build-time only; the site itself needs nothing installed
 │   ├── make_demo_map.py    regenerates demos/spatial-cv-demo.html (see scripts/README.md)
 │   └── requirements.txt

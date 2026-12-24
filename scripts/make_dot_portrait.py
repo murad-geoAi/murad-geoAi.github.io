@@ -17,8 +17,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-INK, BG, SHIRT = "#ECEBE3", "#131512", "#E6C15A"   # == --ink, --bg, --icon in style.css
-PRINT = (300, 426, 80)                   # disc printed on the shirt: x, y, radius in the photo
+INK, BG = "#ECEBE3", "#131512"           # == --ink, --bg in assets/css/style.css
 ROWS = 198                               # person's height in dots
 SHORE = 44                               # rows below the landscape's waterline
 FACE = (.44, .17)                        # face centre, as a share of width and height
@@ -30,19 +29,13 @@ def main():
     mask = Image.open(ROOT / "scripts/portrait-mask.png").convert("L")
     photo = Image.open(ROOT / "assets/img/profile.jpg").convert("RGB")
     box = mask.point(lambda v: 255 * (v > 128)).getbbox()
-    # The shirt is the green cloth. Its print, the face and the arms stay ink-coloured.
-    r, g, b = np.moveaxis(np.asarray(photo.filter(ImageFilter.GaussianBlur(3)), float), 2, 0)
-    v, u = np.mgrid[0:photo.height, 0:photo.width]
-    disc = (np.hypot(u - PRINT[0], v - PRINT[1]) < PRINT[2]) | ((r > 1.5 * b) & (g > 1.4 * b) & (r > 140) & (v > 330) & (abs(u - PRINT[0]) < 90))
-    cloth = Image.fromarray(np.uint8(255 * ((g > r * 1.04) & (v > 255) & ~disc))).filter(ImageFilter.MedianFilter(9))
-    mask, photo, cloth = mask.crop(box), photo.crop(box), cloth.crop(box)
+    mask, photo = mask.crop(box), photo.crop(box)
     cols = round(ROWS * photo.width / photo.height)
 
     # Luminance, sharpened locally so eyes, glasses and beard survive the grid.
     lum = photo.convert("L").filter(ImageFilter.UnsharpMask(radius=3, percent=140, threshold=0))
     lum = np.asarray(lum.resize((cols, ROWS), Image.LANCZOS), float) / 255
     inside = np.asarray(mask.resize((cols, ROWS), Image.LANCZOS), float) / 255 > .85
-    shirt = np.asarray(cloth.resize((cols, ROWS), Image.LANCZOS), float) > 127
     lo, hi = np.percentile(lum[inside], [3, 97])
     tone = np.clip((lum - lo) / (hi - lo), 0, 1) ** .72    # lift shadows: beard, eyes
 
@@ -60,13 +53,10 @@ def main():
 
     level = np.clip((tone * len(SIZES) + BAYER[x % 4, y % 4] - .5).astype(int), 0, len(SIZES) - 1)
     paths = []
-    for colour, part in ((INK, ~shirt), (SHIRT, shirt)):
-        paths.append(f'<g stroke="{colour}">')
-        for i, size in enumerate(SIZES):
-            d = "".join(f"M{c} {r}h0" for r, c in np.argwhere(keep & part & (level == i)))
-            if d:
-                paths.append(f'<path stroke-width="{size}" d="{d}"/>')
-        paths.append("</g>")
+    for i, size in enumerate(SIZES):
+        d = "".join(f"M{c} {r}h0" for r, c in np.argwhere(keep & (level == i)))
+        if d:
+            paths.append(f'<path stroke-width="{size}" d="{d}"/>')
 
     # A page-coloured silhouette hides the hills behind the figure.
     solid = inside & (y < ROWS - SHORE) & (gone < .6)
@@ -78,7 +68,7 @@ def main():
     (ROOT / "assets/img/portrait.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{cols * 3}" height="{ROWS * 3}" viewBox="-.5 -.5 {cols} {ROWS}">'
         f'<path fill="{BG}" stroke="{BG}" d="{"".join(runs)}"/>'
-        f'<g fill="none" stroke-linecap="round">{"".join(paths)}</g></svg>\n')
+        f'<g fill="none" stroke="{INK}" stroke-linecap="round">{"".join(paths)}</g></svg>\n')
     print(f"{cols} x {ROWS} dots")
 
 

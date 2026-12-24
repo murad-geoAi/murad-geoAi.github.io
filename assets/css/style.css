@@ -14,7 +14,7 @@
      #C5C6BC  ink-soft    — body text              — 10.7:1 on bg
      #A3A69A  ink-muted   — dates, captions, meta  —  7.4:1 on bg
      #8CC7D9  accent      — safe for text          —  9.9:1 on bg
-     #E6C15A  icon        — paper icons only       —  9.8:1 on surface
+     #E58B62  icon        — paper icons only       —  6.6:1 on surface
    ========================================================================= */
 
 @font-face {
@@ -41,7 +41,7 @@
   --ink-soft:    #C5C6BC;
   --ink-muted:   #A3A69A;
   --accent:      #8CC7D9;
-  --icon:        #E6C15A;
+  --icon:        #E58B62;
   --focus:       #8CC7D9;
 
   --measure: 42rem;       /* readable column for prose */
@@ -369,14 +369,12 @@ a:hover .icon { stroke: currentColor; }
 
 /* ------------------------------- skills ------------------------------- */
 
-.skills { list-style: none; display: grid; margin: 1.75rem 0 0; padding: 0; border-bottom: 1px solid var(--border); }
-.skill { display: grid; grid-template-columns: 3.25rem 1fr; column-gap: 1.25rem; align-content: start; padding-block: 1.5rem; border-top: 1px solid var(--border); }
-.skill > * { grid-column: 2; margin: 0; }
-.skill-icon { grid-column: 1; grid-row: 1 / span 4; width: 3.25rem; aspect-ratio: 16 / 14; fill: var(--icon); shape-rendering: crispEdges; }
-.skill h3 { margin-bottom: .3rem; }
-.skill-tools { list-style: none; display: flex; flex-wrap: wrap; gap: 0 .4em; margin-top: .6rem; padding: 0; font-size: var(--text-sm); color: var(--ink-muted); }
-.skill-tools li:not(:last-child)::after { content: ","; }
-.skill-proof { margin-top: .6rem; font-size: var(--text-sm); }
+.skills { margin: 0; border-bottom: 1px solid var(--border); }
+.skills > div { display: grid; gap: .1rem 1.5rem; padding-block: .85rem; border-top: 1px solid var(--border); }
+.skills dt { color: var(--ink-muted); }
+.skills dd { margin: 0; color: var(--ink); }
+.skills ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 .4em; margin: 0; padding: 0; }
+.skills li:not(:last-child)::after { content: ","; }
 
 /* ------------------------------- footer ------------------------------- */
 
@@ -409,7 +407,7 @@ a:hover .icon { stroke: currentColor; }
   .pub { grid-template-columns: 14rem 1fr; gap: 1.75rem; align-items: start; }
   .pub-tile { max-width: none; }
 
-  .skills { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .skills > div { grid-template-columns: 12rem 1fr; }
 }
 
 /* ============================ 1024px and up ============================ */
