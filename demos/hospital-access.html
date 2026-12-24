@@ -1,37 +1,4 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flood & hospital access · Golam Murad</title>
-<link rel="stylesheet" href="hospital-access.css?v=20261224">
-<script src="hospital-access-model.js" defer></script><script src="hospital-access.js?v=20261224" defer></script>
-</head>
-<body>
-<main>
-<header><p class="eyebrow">NETWORK RESILIENCE / INTERACTIVE METHODS</p><h1>When roads flood,<br>care moves farther away.</h1><p class="intro">Explore how local road failures reshape access to an entire hospital network.</p><span class="badge">Synthetic demonstration · not a forecast</span></header>
-<noscript><p>This interactive model needs JavaScript. It demonstrates shortest-path routing over a synthetic road network: flooded roads are removed, routes are recalculated, and population within a travel-time threshold is counted. No real-world access estimates are shown.</p></noscript>
-<div id="interactive" hidden>
-<section class="controls" aria-label="Scenario controls">
-<div><label for="level">Flood water level <output id="level-value" for="level">0.80 m</output></label><input id="level" type="range" min="0" max="2.4" step="0.05" value="0.8"><span class="hint">Relative to a synthetic elevation datum</span></div>
-<div><label for="depth">Road closure depth</label><select id="depth"><option value="0.15">0.15 m · cautious</option value="0.30" selected>0.30 m · reference</option><option value="0.50">0.50 m · permissive</option></select></div>
-<div><label for="limit">Timely access</label><select id="limit"><option value="15">Within 15 minutes</option><option value="30" selected>Within 30 minutes</option><option value="45">Within 45 minutes</option></select></div>
-<div><label for="hospital">Facility outage</label><select id="hospital"><option value="-1">All hospitals operating</option value="9">West hospital offline</option><option value="22">East hospital offline</option><option value="43">South hospital offline</option></select></div>
-<button id="reset" type="button">Reset scenario</button>
-</section>
-<section class="metrics" aria-label="Scenario results" aria-live="polite" aria-atomic="true">
-<div><span>Timely access</span><strong id="coverage">—</strong><small id="coverage-change"></small></div>
-<div><span>Residents isolated</span><strong id="isolated">—</strong><small>No route to an operating hospital</small></div>
-<div><span>Road links closed</span><strong id="closed">—</strong><small id="road-count"></small></div>
-</section>
-<section class="map-panel" aria-labelledby="network-title">
-<div class="panel-heading"><div><p class="eyebrow">01 / NETWORK RESPONSE</p><h2 id="network-title">A closure is local. Its impact is not.</h2></div><span class="hint">Schematic · not to geographic scale</span></div>
-<svg id="network" viewBox="0 0 650 420" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Synthetic hospital access network</title><desc id="map-desc">Forty-eight nodes connected by eighty-two road links. Use the community selector below to inspect routes. Dashed clay lines are closed roads; the dark solid line is the available route.</desc></svg>
-<div class="legend"><span><i class="line"></i>Open road</span><span><i class="line closed"></i>Closed road</span><span><i class="line route"></i>Current route</span><span><i class="line baseline"></i>Dry route</span><span><b>H</b> Hospital</span><span><b>×</b> Isolated community</span></div>
-<div class="route-detail"><div><label for="community">Inspect a community</label><select id="community"></select></div><p id="route-summary" aria-live="polite"></p></div>
-</section>
-<section class="sensitivity" aria-labelledby="sensitivity-title"><p class="eyebrow">02 / SENSITIVITY ANALYSIS</p><h2 id="sensitivity-title">Where does access break down?</h2><p class="hint">Population within the selected time limit as water rises. Each bar is a new network solve; facility and closure settings remain fixed.</p><div id="bars" class="bars" role="group" aria-label="Choose a flood water level"></div><div class="axis"><span>0.0 m · dry</span><span>Water level →</span><span>2.4 m</span></div></section>
-</div>
-<details class="methods"><summary>Model mechanics & limitations</summary><div><h2>From hazard to access</h2><ol><li><strong>Exposure:</strong> each synthetic road has an elevation. Road depth is max(0, water level − elevation).</li><li><strong>Failure:</strong> a link closes when its depth reaches the selected threshold. Remaining links keep their dry travel times.</li><li><strong>Routing:</strong> multi-source Dijkstra finds the shortest travel time from every community to any operating hospital on the undirected network.</li><li><strong>Impact:</strong> population-weighted coverage counts residents whose route time is within the selected limit. Isolated residents have no finite route.</li></ol><p><code>Coverage(T) = Σ populationᵢ · 1[travel timeᵢ ≤ T] / Σ populationᵢ</code></p><p>The dry baseline has all hospitals operating. The flood scenario includes the selected outage. A dashed baseline route may cross roads that are now closed.</p><p><strong>All data are generated for this demonstration:</strong> 48 nodes, 82 links, three hospitals, invented populations, elevations and travel times. This is not a Louisiana map, a reproduction of the award-winning study, or operational guidance. Thresholds are illustrative, not driving-safety advice.</p><p>Road capacity, traffic congestion, flood-related speed reduction, emergency response, hospital capacity and correlated facility failures are not modeled. A real application would require validated road, terrain, inundation, population and facility datasets.</p><p><a href="hospital-access-model.js">Read the model source</a> · <a href="spatial-cv-demo.html">Explore the spatial-validation demo</a></p></div></details>
-<footer>Golam Murad · Flood impacts on critical infrastructure</footer>
-</main>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><title>Research lab · Golam Murad</title>
+<meta http-equiv="refresh" content="0; url=lab/"><link rel="canonical" href="lab/"></head>
+<body><p>The hospital access model is now part of the <a href="lab/">research lab</a>.</p></body></html>

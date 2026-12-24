@@ -97,7 +97,7 @@ Notes:
 ## After changing CSS, JS or the portrait
 
 Bump the `?v=YYYYMMDD` on the changed file's link in `index.html`,
-`assets/cv/index.html` and `demos/hospital-access.html`. Browsers keep old copies
+`assets/cv/index.html` and `demos/lab/index.html`. Browsers keep old copies
 for about ten minutes, and a new page with an old stylesheet looks broken.
 
 ## Add a news item
@@ -157,16 +157,9 @@ git push
 which ignores directories beginning with an underscore and can rewrite content
 unexpectedly.
 
-## Hospital access research lab
+## Research lab
 
-The primary embedded demo is `demos/hospital-access.html`, styled by
-`hospital-access.css` and driven by `hospital-access.js`. Its deterministic,
-fully synthetic network model lives in `hospital-access-model.js` and can also
-be required from Node for verification. It uses multi-source Dijkstra routing
-after depth-based road closures and an optional facility outage. No real
-Louisiana results or operational predictions are implied. The older spatial
-validation demo remains available through a secondary link.
-
-Verify the access model with `node scripts/test-hospital-access.cjs`. The checks
-cover 588 flood/outage scenarios and compare shortest paths against an
-independent Floyd–Warshall calculation.
+The embedded demo is the research lab in `demos/lab/`: flooded roads and access,
+spatial validation, and uncertainty. The models are in `model.js`, the drawing in
+`lab.js` and the look in `lab.css`. All data are invented; thresholds follow the
+Louisiana preprint. Check the models with `node scripts/test-lab.cjs`.

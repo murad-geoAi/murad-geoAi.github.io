@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research lab · Golam Murad</title>
+<meta name="description" content="Three working experiments on flood access, spatial validation and uncertainty, by Golam Murad.">
+<meta name="theme-color" content="#131512">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="stylesheet" href="lab.css?v=20261225">
+<script src="model.js?v=20261225" defer></script><script src="lab.js?v=20261225" defer></script>
+</head>
+<body>
+<main>
+<header class="page-head">
+  <h1>Research lab</h1>
+  <p>Three working experiments behind my papers. Every place and measurement here is invented; the methods are real.
+    <a href="../../" target="_top">Back to my homepage</a></p>
+</header>
+<noscript><p>These experiments need JavaScript. The first floods an invented town and recounts who can still reach a hospital,
+  the second compares random and spatial validation of a landslide model, and the third shows how a model's
+  uncertainty can choose the next borehole.</p></noscript>
+
+<div id="lab" hidden>
+<div class="tabs" role="tablist" aria-label="Experiments">
+  <button type="button" role="tab" id="tab-access" aria-controls="access"><b>Flooded roads</b><span>Who loses the hospital?</span></button>
+  <button type="button" role="tab" id="tab-validation" aria-controls="validation"><b>Honest scores</b><span>Is that accuracy real?</span></button>
+  <button type="button" role="tab" id="tab-drilling" aria-controls="drilling"><b>Known unknowns</b><span>Where would you drill next?</span></button>
+</div>
+
+<section id="access" role="tabpanel" aria-labelledby="tab-access" tabindex="-1">
+  <h2>When roads flood, care moves farther away</h2>
+  <p class="lead">Each light is a community that can still reach help in time. Raise the river and watch them go out.
+    Then click a road to raise it above the water.</p>
+  <div class="controls">
+    <fieldset class="segments"><legend>Reach</legend>
+      <label><input type="radio" name="service" value="hospital" checked><span>Hospital</span></label>
+      <label><input type="radio" name="service" value="fire"><span>Fire and EMS</span></label>
+      <label><input type="radio" name="service" value="school"><span>School</span></label>
+    </fieldset>
+    <div class="slider grow"><label for="level">River above normal <output id="level-out" for="level"></output></label>
+      <input id="level" type="range" min="0" max="4" step="0.05" value="1.6"></div>
+    <button type="button" id="play" class="primary">Run a flood</button>
+  </div>
+  <p class="result" id="access-result" aria-live="polite"></p>
+  <div class="map" id="town"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 1040 580" role="img" aria-label="Map of the invented town. The sentence above the map gives the result; use the community menu below it to inspect one place."></svg><div class="tip" hidden></div></div>
+  <ul class="key" id="access-key"></ul>
+  <div class="controls below">
+    <div class="field"><label for="community">Follow one community</label><select id="community"></select></div>
+    <p class="grow" id="route" aria-live="polite"></p>
+  </div>
+  <div class="controls below">
+    <button type="button" id="best">Find the best road to raise</button>
+    <button type="button" id="undo" hidden>Lower all roads</button>
+    <p class="grow" id="roads" aria-live="polite">The search tests every closed road and keeps the one that reconnects most people.</p>
+  </div>
+  <h3>Where does access break down?</h3>
+  <p class="quiet">Share of residents at every river level. Point at the chart to set the river.</p>
+  <div class="chart" id="curve"></div>
+  <p class="paper"><b>In the real study:</b> the same 0.3 m closure rule on Louisiana's 774,439 road segments shows about 651,000 people,
+    15.0% of those assessed, losing timely hospital access in a 100-year flood.
+    <a href="https://doi.org/10.31223/X5BK0C" target="_top" rel="noopener">Read the preprint</a></p>
+  <details><summary>How it works, and what it leaves out</summary>
+    <ul>
+      <li><b>Flood:</b> water spreads from the river to any connected ground below its level.</li>
+      <li><b>Closure:</b> a road closes when two neighboring points along it are under more than 0.3 m of water. Bridges stay open, but their approaches can flood.</li>
+      <li><b>Facilities:</b> hospitals stop working at 1.07 m (3.5 ft), fire stations at 0.61 m (2 ft) and schools at 0.15 m (0.5 ft), the HAZUS-based depths used in the preprint.</li>
+      <li><b>Routing:</b> Dijkstra's algorithm finds the quickest open route. Targets are 30 minutes to a hospital, 14 for fire and EMS (the study's rural target) and 15 to a school.</li>
+      <li><b>Left out:</b> traffic, slower driving through shallow water, one-way streets, hospital capacity, and how likely each flood is. This is a teaching model of an invented town, not a forecast or driving advice.</li>
+    </ul>
+    <div id="access-table"></div>
+  </details>
+</section>
+
+<section id="validation" role="tabpanel" aria-labelledby="tab-validation" tabindex="-1" hidden>
+  <h2>A high score can come from copying the neighbors</h2>
+  <p class="lead">Neighboring places look alike. Test a landslide model on points beside the ones it learned from and it scores well
+    without learning much. Hold out whole blocks of land and the score drops toward what new terrain would give.</p>
+  <div class="controls">
+    <div class="slider grow"><label for="block">Size of held-out blocks <output id="block-out" for="block"></output></label>
+      <input id="block" type="range" min="1" max="6" step="1" value="4"></div>
+    <div class="slider grow"><label for="cluster">Landslide survey <output id="cluster-out" for="cluster"></output></label>
+      <input id="cluster" type="range" min="0" max="0.9" step="0.45" value="0.45"></div>
+    <button type="button" id="again" class="primary">Try a new landscape</button>
+  </div>
+  <p class="result" id="validation-result" aria-live="polite"></p>
+  <div class="pair">
+    <figure><figcaption><b>Random split</b> Test points sit beside training points.</figcaption><div class="map" id="map-random"><canvas role="img" aria-label="Landscape with test points scattered among training points"></canvas></div></figure>
+    <figure><figcaption><b>Spatial blocks</b> Test points come from separate land.</figcaption><div class="map" id="map-blocks"><canvas role="img" aria-label="Landscape with test points grouped in whole blocks"></canvas></div></figure>
+  </div>
+  <ul class="key" id="validation-key"></ul>
+  <h3>Three scores for the same model</h3>
+  <p class="quiet">AUC: 0.5 is guessing, 1.0 is perfect. Each dot is one landscape and the bar is the average.</p>
+  <div class="chart" id="scores"></div>
+  <p class="paper"><b>In the real study:</b> for my landslide models of Chattogram, random cross-validation overstated AUC by 0.075 to 0.126.
+    <a href="https://github.com/murad-geoAi/LSM_ChittagongMetropolitonArea" target="_top" rel="noopener">See the code and results</a></p>
+  <details><summary>How it works, and what it leaves out</summary>
+    <ul>
+      <li><b>Landscape:</b> 260 points on 20 × 12 km. Landslides depend on two mapped factors and one that nobody mapped. Four more mapped factors are irrelevant.</li>
+      <li><b>Model:</b> a small forest of randomized trees, trained in your browser with five-fold validation.</li>
+      <li><b>New terrain:</b> 500 points from a different landscape made by the same process. A real study rarely has this check, which is why the split matters.</li>
+      <li><b>Limits:</b> single landscapes vary a lot, so judge by the average. Small blocks still leak, and very large ones can be too harsh.</li>
+    </ul>
+    <div id="validation-table"></div>
+  </details>
+</section>
+
+<section id="drilling" role="tabpanel" aria-labelledby="tab-drilling" tabindex="-1" hidden>
+  <h2>A useful model knows where it is guessing</h2>
+  <p class="lead">Rock lies somewhere under this hillside. Click to drill a borehole. The rock turns sharp where the model is sure and
+    stays blurred where it isn't, and that blur tells you where to drill next.</p>
+  <div class="controls">
+    <button type="button" id="ask" class="primary">Drill where it is least sure</button>
+    <button type="button" id="reveal" aria-pressed="false">Show the real rock</button>
+    <button type="button" id="hill">New hillside</button>
+    <label class="check"><input type="checkbox" id="bands" checked> Show uncertainty</label>
+  </div>
+  <p class="result" id="drilling-result" aria-live="polite"></p>
+  <div class="map" id="section"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 1000 480" role="img" aria-label="Cross-section of the hillside with boreholes and the estimated rock surface"></svg><div class="tip" hidden></div></div>
+  <ul class="key" id="drilling-key"></ul>
+  <div class="controls below">
+    <div class="slider grow"><label for="spot">Choose a spot <output id="spot-out" for="spot"></output></label>
+      <input id="spot" type="range" min="1" max="99" step="1" value="60"></div>
+    <button type="button" id="drill">Drill here</button>
+  </div>
+  <p class="paper"><b>In the real studies:</b> I use the same idea to show which landslide predictions to trust, and to screen concrete mixes
+    by how sure the model is, not only by its best guess.
+    <a href="https://doi.org/10.1007/s43621-026-05563-x" target="_top" rel="noopener">Read the concrete paper</a></p>
+  <details><summary>How it works, and what it leaves out</summary>
+    <ul>
+      <li><b>Model:</b> Gaussian process regression. It returns an estimate and a standard deviation at every point; the band is 1.96 standard deviations each way.</li>
+      <li><b>Next borehole:</b> the point with the largest standard deviation. It depends only on where you drilled, not on what you found.</li>
+      <li><b>Limits:</b> the model is told how quickly rock depth varies and how noisy a borehole is. In the field both must be estimated, and a wrong guess makes the band misleading.</li>
+    </ul>
+    <div id="drilling-table"></div>
+  </details>
+</section>
+</div>
+</main>
+</body></html>

@@ -19,7 +19,7 @@ size. The RNG seed is pinned, so reruns should reproduce the same figures — a
 diff means something actually changed.
 
 If you change the data or model, verify the AUC figures shown inside the
-generated demo. The portfolio now embeds the hospital-access lab instead.
+generated demo. The portfolio now embeds the research lab (`demos/lab/`) instead.
 
 On first run it downloads Leaflet 1.9.4 into `assets/vendor/leaflet/` (skipped
 if already present). Those files are committed so the demo makes no CDN

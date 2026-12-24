@@ -32,8 +32,10 @@ repo is exactly what GitHub Pages serves from the `main` branch root.
 - `assets/vendor/leaflet/` — vendored Leaflet JS/CSS/marker images, so the
   demo map has no third-party runtime dependency. Not hand-edited; see
   "Regenerating the demo map" below.
-- `demos/spatial-cv-demo.html` — generated Folium map, embedded via
-  `<iframe>` in the Demo section. Not hand-edited.
+- `demos/lab/` — the interactive research lab, embedded via `<iframe>`. See
+  "Research lab" below.
+- `demos/spatial-cv-demo.html` — generated Folium map, linked from the Demo
+  section. Not hand-edited.
 - `scripts/make_demo_map.py` — generates `demos/spatial-cv-demo.html`.
   Dev-only (needs `folium`, `numpy`, `scikit-learn`, minimum versions in
   `scripts/requirements.txt`; not shipped to visitors).
@@ -113,7 +115,7 @@ the top of the file.
 ## Design system
 
 Dark theme, "river at night": silt-black page, warm paper-coloured ink, and one
-accent, floodwater blue (plus yellow for the paper icons). **Dark-only**, at the site owner's request (Dec 2026);
+accent, floodwater blue (plus lamp yellow, see `--icon`). **Dark-only**, at the site owner's request (Dec 2026);
 it replaced the earlier cream/clay light theme described in `REDESIGN-PLAN.md`.
 The *ideas* came from claude.dev's blog (dark mode, dot-matrix art, mono + sans
 pairing, hairlines, square corners). The owner explicitly does not want a copy
@@ -146,25 +148,41 @@ white, and the nav's `mask-image` stops.
   `--ink-muted` `#A3A69A` dates and captions.
 - `--accent` / `--focus` `#8CC7D9`: the only accent, safe for text. It means
   water, "you are here", hover/focus, or a paper's status.
-- `--icon` `#E6C15A`: lamp yellow, for the paper icons only. The owner asked for
-  it because they didn't like the icons in blue. Don't add a third hue.
+- `--icon` `#E6C15A`: lamp yellow, for the paper and skill icons, the shirt in the
+  portrait, and whatever still works in the lab. The owner asked for it. Don't
+  add a third hue.
 - `--sans` Schibsted Grotesk and `--mono` JetBrains Mono, both OFL, self-hosted
   in `assets/fonts/` (Latin subset). Still **nothing from Google Fonts or any
   CDN**. Mono is for dates, repo names and code only.
 - Square corners everywhere; `--measure` (`42rem`) caps prose, `--page` the layout.
 
 These places can't read the tokens and hardcode the palette, so change them
-together: `demos/hospital-access.{css,js}`, `scripts/make_dot_art.py`,
+together: `demos/lab/lab.css`, `scripts/make_dot_art.py`,
 `scripts/make_dot_portrait.py`, `assets/img/favicon.svg` (generated), and the `theme-color` meta tags.
 
 Keep text contrast at WCAG AA (4.5:1) or better, non-text UI boundaries at
 3:1 or better; compute it whenever a token changes. The site respects
 `prefers-reduced-motion`; any animation must be disabled under it.
 
+## Research lab
+
+`demos/lab/` is the lab embedded in the `#demo` section: three tabs (flooded roads,
+spatial validation, uncertainty). `model.js` holds the models with no DOM code,
+`lab.js` draws them, and `lab.css` repeats the site's tokens. All data are invented;
+closure depth, facility depths and drive-time targets come from the Louisiana
+preprint, so keep them in step with the paper. After changing `model.js` run
+`node scripts/test-lab.cjs`. `demos/hospital-access.html` only redirects old links.
+
+## Skills
+
+Each entry in `#skills` is a current capability with its tools and a link to proof.
+Add a tool only if a paper or public repo uses it. The owner had the unrelated
+engineering packages (PLAXIS, Abaqus, ETABS, AutoCAD) taken out.
+
 ## Regenerating the demo map
 
-`demos/spatial-cv-demo.html` is a static Folium map, embedded via `<iframe>`
-in the Demo section of `index.html`. It's generated, not hand-written; see
+`demos/spatial-cv-demo.html` is a static Folium map, linked from the Demo
+section of `index.html`. It's generated, not hand-written; see
 also `scripts/README.md` for the short version of this workflow. To
 regenerate it after changing the fold logic, colors, or panel styling, edit
 `scripts/make_demo_map.py` and run:
@@ -219,7 +237,7 @@ asked.**
 Pages lets browsers cache files for about ten minutes, so a new page can load
 with an old stylesheet and break the layout (it has happened). Whenever a CSS,
 JS or portrait file changes, bump its `?v=YYYYMMDD` in `index.html`,
-`assets/cv/index.html` and `demos/hospital-access.html`.
+`assets/cv/index.html` and `demos/lab/index.html`.
 
 ## Open items
 
