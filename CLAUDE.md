@@ -22,11 +22,10 @@ repo is exactly what GitHub Pages serves from the `main` branch root.
   fetch, etc.).
 - `assets/img/` — `profile.jpg` (social-preview image and
   source of the hero portrait), `portrait.svg` (generated from it), `favicon.svg`, plus:
-  - `assets/img/teasers/` — per-paper figures (optional; falls back to a
-    pixel-icon tile if absent, see `icon` below). Each figure needs three
-    files: `foo.jpg` plus resized `foo-480.webp` and `foo-960.webp` (browsers
-    load the WebP; a missing resized copy shows as a broken image). Full
-    convention and a Pillow one-liner are in `README.md`.
+  - `assets/img/teasers/` — empty by default. Papers show a pixel icon; the owner
+    removed the AI-generated teasers, so don't add such images back. A real
+    figure from a paper is fine: `foo.jpg` plus `foo-480.webp` and `foo-960.webp`
+    (all three needed; recipe in `README.md`).
 - `assets/papers/` — PDFs linked from the Publications section.
 - `assets/cv/golam-murad-cv.pdf` — linked CV (PDF; distinct from
   `assets/cv/index.html` above).
@@ -62,9 +61,7 @@ order, so put new papers at the top of their year.
   authors: ['Some Coauthor', ME, 'Another Coauthor'],   // ME renders bold
   venue: 'Journal or conference name, location',
   status: 'Under review at Journal Name',   // or 'Preprint', 'Accepted at X', or null
-  teaser: 'assets/img/teasers/my-figure.jpg',   // .jpg — the WebP srcset is derived from this path; or null for a pixel-icon tile
-  icon: 'px-cube',   // only without a teaser: a px-* symbol id from index.html's sprite
-  teaserAlt: 'What the figure shows, for screen readers.',
+  icon: 'px-pin',   // px-* symbol id from index.html's sprite; one distinct icon per paper
   links: {
     paper: 'assets/papers/my-paper-2027.pdf',
     code:  'https://github.com/murad-geoAi/my-repo',
@@ -90,6 +87,10 @@ order, so put new papers at the top of their year.
 - PDFs go in `assets/papers/`, lowercase hyphenated filenames. Teasers go in
   `assets/img/teasers/`, ~1200px wide, **16:9** (see the three-file WebP
   convention above).
+
+- **Icons** are 16-column text drawings in `ICONS` in `scripts/make_dot_art.py`.
+  Add one there, run the script, and paste the printed `<symbol>` lines over the
+  ones in `index.html`.
 
 ## Adding a news item
 
@@ -213,9 +214,14 @@ two. `.nojekyll` must stay present, or GitHub Pages runs files through Jekyll
 and ignores underscore-prefixed directories. **Don't commit or push unless
 asked.**
 
+Pages lets browsers cache files for about ten minutes, so a new page can load
+with an old stylesheet and break the layout (it has happened). Whenever a CSS,
+JS or portrait file changes, bump its `?v=YYYYMMDD` in `index.html`,
+`assets/cv/index.html` and `demos/hospital-access.html`.
+
 ## Open items
 
-See `TODO.md` for unverified facts, missing content (teaser figures, some
+See `TODO.md` for unverified facts, missing content (some
 abstracts/PDFs/DOIs), and status labels pending confirmation from the site
 owner — several facts currently on the site (e.g. PhD start date, position
 title) came from the prompt rather than a source file and are flagged there

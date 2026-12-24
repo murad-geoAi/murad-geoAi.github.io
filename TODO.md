@@ -34,13 +34,8 @@ the following is on the site on your word alone and should be double-checked:
 
 ## Missing content
 
-- [x] **Teaser figures.** All seven papers now have illustrative teasers
-      (captioned "Illustration"). They are AI-generated graphics with some garbled
-      text inside the images; consider swapping in real figures from the papers.
-      See README for the JPG + WebP file convention. Originally: drop figures into
-      `assets/img/teasers/`, then
-      set `teaser` and `teaserAlt` on the matching object in `PUBLICATIONS`. The
-      layout does not change when you do — only the image appears.
+- [x] **Paper artwork.** Each paper has its own pixel icon; the AI-generated teasers
+      were removed (Dec 2026). A real figure from a paper can replace its icon.
 - [ ] **Vegetation dynamics paper has no abstract and no PDF.** There is no
       manuscript for it in `Paper/`, so the entry has `abstract: null` and no Paper
       button. Add both when available.

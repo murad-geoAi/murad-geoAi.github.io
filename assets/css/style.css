@@ -289,10 +289,9 @@ a:hover .icon { stroke: currentColor; }
 .pub-figure { margin: 0; max-width: 22rem; }
 /* Teaser sources are 16:9; a different ratio here crops their edges. */
 .pub-teaser { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
-.pub-figure-note { margin-top: .4rem; font-size: var(--text-xs); color: var(--ink-muted); }
 
-/* pixel-icon tile for a paper that has no teaser image */
-.pub-tile { display: grid; place-items: center; max-width: 22rem; color: var(--accent); }
+/* pixel-icon tile: the default for every paper */
+.pub-tile { display: grid; place-items: center; max-width: 9rem; color: var(--accent); }
 .pub-tile svg { width: 42%; height: auto; aspect-ratio: 16 / 14; fill: currentColor; shape-rendering: crispEdges; }
 
 .pub-title { margin-bottom: .45rem; font-size: var(--text-lg); line-height: 1.35; }
@@ -404,6 +403,7 @@ a:hover .icon { stroke: currentColor; }
   .news-list li { grid-template-columns: 6rem 1fr; }
 
   .pub { grid-template-columns: 14rem 1fr; gap: 1.75rem; align-items: start; }
+  .pub-tile { max-width: none; }
 
   .skills > div { grid-template-columns: 12rem 1fr; }
 }

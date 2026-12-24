@@ -95,10 +95,10 @@ const NEWS_VISIBLE = 6;   // how many entries show before "Show more"
                so it renders bold.
      venue     string
      status    optional — 'Preprint', 'Under review at X', 'Accepted at X'
-     teaser    optional — path to a 16:9 JPG, e.g. 'assets/img/teasers/foo.jpg',
-               with resized siblings foo-480.webp and foo-960.webp next to it.
-     icon      optional — id of a pixel icon in index.html's sprite, shown when
-               there is no teaser. With neither, the tile shows 'px-access'.
+     icon      id of a pixel icon in index.html's sprite (px-*). Draw new ones in
+               scripts/make_dot_art.py. Defaults to 'px-access'.
+     teaser    optional — path to a real figure from the paper, shown instead of
+               the icon: a 16:9 JPG with foo-480.webp and foo-960.webp beside it.
      teaserAlt alt text for the teaser; required whenever `teaser` is set.
      links     optional — { paper, code, doi, arxiv, slides, ... }
      abstract  optional string
@@ -204,8 +204,7 @@ const PUBLICATIONS = [
     authors: ['Shafiq Mahmud', ME, 'Md. Aftabur Rahman'],
     venue: 'EarthArXiv preprint',
     status: 'Preprint',
-    teaser: 'assets/img/teasers/leakage-aware-flood-susceptibility-2026.jpg',
-    teaserAlt: 'Illustrative graphic: glowing river delta landscape beneath a neural network diagram, with flood susceptibility levels, probability curves and a confusion matrix.',
+    icon: 'px-flood',
     links: {
       paper: 'assets/papers/leakage-aware-flood-susceptibility-2026.pdf',
       doi: 'https://doi.org/10.31223/X5JJ5S',
@@ -243,8 +242,7 @@ const PUBLICATIONS = [
     authors: [ME, 'Md. Aftabur Rahman', 'Hideaki Yasuhara'],
     venue: 'EarthArXiv preprint',
     status: 'Under review at Canadian Geotechnical Journal',
-    teaser: 'assets/img/teasers/sparsity-aware-lsm-rangamati-2026.jpg',
-    teaserAlt: 'Illustrative graphic: 3D mountain terrain with glowing clusters of sparse data points and network pathways, labelled with explainable-AI and spatial sparsity themes.',
+    icon: 'px-sparse',
     links: {
       paper: 'assets/papers/sparsity-aware-lsm-rangamati-2026.pdf',
       doi: 'https://doi.org/10.31223/X52J42',
@@ -286,8 +284,7 @@ const PUBLICATIONS = [
     authors: [ME, 'Md. Aftabur Rahman', 'Shotabdy Chowdhury Srabony', 'Shafiq Mahmud'],
     venue: 'EarthArXiv preprint',
     status: 'Preprint',
-    teaser: 'assets/img/teasers/bayesian-lsm-chattogram-2026.jpg',
-    teaserAlt: 'Illustrative graphic: 3D terrain model beneath a neural network diagram, with a susceptibility colour scale and prior, likelihood and posterior probability curves.',
+    icon: 'px-curve',
     links: {
       paper: 'assets/papers/bayesian-lsm-chattogram-2026.pdf',
       doi: 'https://doi.org/10.31223/X55J40',
@@ -328,8 +325,7 @@ const PUBLICATIONS = [
     venue: '6th Annual Paper Meet of the Civil Engineering Division, Institution of Engineers, ' +
            'Bangladesh (APMCE 2026), Dhaka',
     status: 'Accepted at APMCE 2026',
-    teaser: 'assets/img/teasers/stochastic-pinn-consolidation-apmce-2026.jpg',
-    teaserAlt: 'Illustrative graphic: neural network diagram beside a clay, silt and sand soil column, with consolidation equations, a loss curve and Monte Carlo uncertainty curves.',
+    icon: 'px-soil',
     links: {
       paper: 'assets/papers/stochastic-pinn-consolidation-apmce-2026.pdf'
     },
@@ -368,8 +364,7 @@ const PUBLICATIONS = [
     authors: [ME, 'Md. Aftabur Rahman', 'S. Das'],
     venue: 'Environmental Monitoring and Assessment',
     status: 'Under review at Environmental Monitoring and Assessment',
-    teaser: 'assets/img/teasers/vegetation-dynamics-xai-2026.jpg',
-    teaserAlt: 'Illustrative graphic: forested 3D landscape beneath a neural network diagram, with panels on NDVI input data and explainable-AI feature attribution.',
+    icon: 'px-leaf',
     links: {
       code: 'https://github.com/murad-geoAi/Soft_Computing_for_NDVI_Prediction'
     },
@@ -393,8 +388,7 @@ const PUBLICATIONS = [
     venue: 'International Conference on Civil Engineering Research &amp; Innovations (ICCERI 2025), ' +
            'RUET, Rajshahi, Bangladesh',
     status: null,
-    teaser: 'assets/img/teasers/landslide-inventory-hotspot-icceri-2025.jpg',
-    teaserAlt: 'Illustrative graphic: dark world map with glowing landslide hotspot clusters, a density legend and event-count charts.',
+    icon: 'px-pin',
     links: {
       paper: 'assets/papers/landslide-inventory-hotspot-icceri-2025.pdf'
     },
@@ -430,8 +424,7 @@ const PUBLICATIONS = [
     venue: '8th International Conference on Engineering Research, Innovation and Education ' +
            '(ICERIE 2025), SUST, Sylhet, Bangladesh',
     status: null,
-    teaser: 'assets/img/teasers/rangamati-dnn-lsm-icerie-2025.jpg',
-    teaserAlt: 'Illustrative graphic: neural network with terrain input factors above a 3D wireframe hill landscape with highlighted susceptible zones.',
+    icon: 'px-slide',
     links: {
       paper: 'assets/papers/rangamati-dnn-lsm-icerie-2025.pdf',
       code: 'https://github.com/murad-geoAi/DL_Application_for_Landslide_Susceptibility_Mapping'
@@ -523,8 +516,6 @@ const PUBLICATIONS = [
     if (pub.teaser) {
       // `foo.jpg` has resized siblings `foo-480.webp` and `foo-960.webp`
       // (1376x768 sources, so 16:9). The JPG is only a fallback.
-      // The caption marks these as illustrations, not figures from the papers;
-      // the alt text already says so, hence aria-hidden.
       const base = pub.teaser.replace(/\.[a-z]+$/i, '');
       return '<figure class="pub-figure"><picture>' +
                '<source type="image/webp" sizes="' + TEASER_SIZES + '" srcset="' +
@@ -533,7 +524,6 @@ const PUBLICATIONS = [
                  esc(pub.teaserAlt || '') + '" width="480" height="268" ' +
                  'loading="lazy" decoding="async">' +
              '</picture>' +
-             '<figcaption class="pub-figure-note" aria-hidden="true">Illustration</figcaption>' +
              '</figure>';
     }
     // No figure: a pixel-icon tile keeps the column aligned.

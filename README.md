@@ -18,7 +18,7 @@ framework. What is in the repository is exactly what GitHub Pages serves.
 │   │   ├── portrait.svg    dotted hero portrait (scripts/make_dot_portrait.py)
 │   │   ├── profile.jpg     600×600 full photo, used as the social-preview image
 │   │   ├── favicon.svg
-│   │   └── teasers/        per-paper images: foo.jpg + foo-480.webp + foo-960.webp
+│   │   └── teasers/        optional real paper figures (empty; papers use pixel icons)
 │   ├── papers/             PDFs linked from the Publications section
 │   ├── cv/golam-murad-cv.pdf
 │   └── vendor/leaflet/     Leaflet 1.9.4, self-hosted — the demo makes no CDN calls
@@ -58,8 +58,7 @@ they appear in array order — so put new papers at the top.
   authors: ['Some Coauthor', ME, 'Another Coauthor'],   // ME renders bold
   venue: 'Journal or conference name, location',
   status: 'Under review at Journal Name',   // or 'Preprint', 'Accepted at X', or null
-  teaser: 'assets/img/teasers/my-figure.jpg',    // or null for a pixel-icon tile (optional `icon`)
-  teaserAlt: 'What the figure shows, for screen readers.',
+  icon: 'px-pin',   // pixel icon; draw new ones in scripts/make_dot_art.py
   links: {
     paper: 'assets/papers/my-paper-2027.pdf',
     code:  'https://github.com/murad-geoAi/my-repo',
@@ -85,7 +84,8 @@ Notes:
   poster, video, data`. Adding a new kind of link means adding it to the
   `LINK_LABELS` object.
 - Put the PDF in `assets/papers/` with a lowercase, hyphenated filename.
-- Put a 16:9 teaser JPG in `assets/img/teasers/` **and** two resized WebP copies
+- Each paper shows a pixel icon. To show a real figure instead, set `teaser` and
+  `teaserAlt`, put a 16:9 JPG in `assets/img/teasers/` **and** two resized WebP copies
   beside it named `-480.webp` and `-960.webp` (e.g. `my-figure.jpg`,
   `my-figure-480.webp`, `my-figure-960.webp`). Browsers load the WebP files, and
   a missing one shows as a broken image. With Pillow installed:
@@ -94,7 +94,11 @@ Notes:
   py -c "from PIL import Image as I; im=I.open('assets/img/teasers/my-figure.jpg'); [im.resize((w, round(im.height*w/im.width)), I.LANCZOS).save(f'assets/img/teasers/my-figure-{w}.webp', quality=78, method=6) for w in (480, 960)]"
   ```
 
-  Teasers are captioned "Illustration". Without one you get a neutral pixel-icon tile and the layout is unchanged.
+## After changing CSS, JS or the portrait
+
+Bump the `?v=YYYYMMDD` on the changed file's link in `index.html`,
+`assets/cv/index.html` and `demos/hospital-access.html`. Browsers keep old copies
+for about ten minutes, and a new page with an old stylesheet looks broken.
 
 ## Add a news item
 
