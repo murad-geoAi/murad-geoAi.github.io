@@ -133,6 +133,8 @@ main > section { padding-top: 4rem; scroll-margin-top: 1.5rem; }
 main > section:first-child { padding-top: 2.5rem; }
 main { padding-bottom: 5rem; min-width: 0; }
 
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -190,7 +192,7 @@ a:hover .icon { stroke: currentColor; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../img/land.svg") 0 0 / auto 100% repeat-x;
+  background: url("../img/land.svg?v=20261228") 0 0 / auto 100% repeat-x;
 }
 /* Anchored to the portrait's side of the layout so the hospital always stands
    just left of it. The max() is the page margin on wide screens. */
@@ -203,7 +205,56 @@ a:hover .icon { stroke: currentColor; }
   background-image: url("../img/water.svg");
   animation: drift 90s steps(100) infinite;
 }
+/* The live river (assets/js/river.js): two canvases replace the static layers. */
+.hero.is-live .hero-art::before,
+.hero.is-live .hero-art::after { content: none; }
+.hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .hero-portrait {
+  mask-image: linear-gradient(to bottom, #000 var(--waterline, 100%), rgb(0 0 0 / .3) calc(var(--waterline, 100%) + 4%));
+}
 @keyframes drift { to { transform: translateX(calc(var(--art-h) * -100 / 48)); } }
+
+/* ----------------------------- river panel ----------------------------- */
+
+.river { border-bottom: 1px solid var(--border); }
+.river[hidden] { display: none; }
+.river-inner { display: grid; gap: 1.1rem 3rem; padding-block: 1.25rem; }
+.river p { margin: 0; font-size: var(--text-sm); }
+.river-reading { color: var(--ink-muted); }
+.river-reading output { display: block; font: 500 var(--text-xl)/1.2 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+.river-control label { font-size: var(--text-sm); color: var(--ink); }
+.river-marks { position: relative; height: 1.2rem; font: 400 var(--text-xs)/1.2rem var(--mono); color: var(--ink-muted); }
+.river-marks span { position: absolute; transform: translateX(-100%); white-space: nowrap; }
+.river-marks span::before { content: ""; position: absolute; right: 0; top: -.75rem; height: .7rem; border-right: 1px solid var(--ink-muted); }
+.river-marks span:last-child { padding-left: .5rem; }
+.river-story { min-height: 4.6em; }
+
+input[type="range"] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--border-firm) 0) center / 100% 3px no-repeat;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: .8rem; height: 1.5rem; border: 0; border-radius: 0; background: var(--ink); }
+input[type="range"]::-moz-range-thumb { width: .8rem; height: 1.5rem; border: 0; border-radius: 0; background: var(--ink); }
+input[type="range"]:hover::-webkit-slider-thumb { background: var(--accent); }
+
+.text-btn {
+  padding: .3rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-firm);
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+.text-btn:hover { color: var(--accent); }
+.text-btn[hidden] { display: none; }
 
 /* ======================= section nav / staff gauge ======================= */
 /* Phones: a sticky horizontal strip. From 64em: a river staff gauge whose
@@ -255,8 +306,35 @@ a:hover .icon { stroke: currentColor; }
 /* justified at the owner's request; hyphens keep the word gaps even */
 #about p { text-align: justify; hyphens: auto; hyphenate-limit-chars: 9 4 4; }
 
+/* lead finding: one result, drawn as people */
+.finding { margin-bottom: 3.5rem; }
+.finding h3 { max-width: 22em; margin-bottom: 1.5rem; font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.25rem); line-height: 1.2; letter-spacing: -.02em; }
+.finding h3 strong { color: var(--accent); }
+.finding-dots { display: block; width: 100%; margin-bottom: 1rem; }
+.finding-dots .dry { fill: var(--border-firm); }
+.finding-dots .wet { fill: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .finding-dots > circle { transition: fill .4s ease; } }
+
+/* a row of choices: papers by topic, the finding by service */
+.finding-pick, .pub-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.finding-pick[hidden], .pub-filter[hidden] { display: none; }
+.finding-pick button, .pub-filter button {
+  min-height: 2.75rem;
+  padding: .3rem .85rem;
+  border: 1px solid var(--border-firm);
+  background: none;
+  font: 500 var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.finding-pick button:hover, .pub-filter button:hover { border-color: var(--accent); color: var(--accent); }
+.finding-pick button[aria-pressed="true"], .pub-filter button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.pub-filter span { margin-left: .25em; font-family: var(--mono); opacity: .75; }
+
+.sub { margin-bottom: 1rem; }
 .interests { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
-.interests li { padding-block: .7rem; border-top: 1px solid var(--border); }
+.interests li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; padding-block: .7rem; border-top: 1px solid var(--border); }
+.interests a { font-size: var(--text-sm); white-space: nowrap; align-self: center; }
 .interests li:last-child { border-bottom: 1px solid var(--border); }
 
 /* ------------------------------- news ------------------------------- */
@@ -288,6 +366,7 @@ a:hover .icon { stroke: currentColor; }
 }
 
 .pub { display: grid; gap: 1.1rem; padding-block: 1.75rem; border-bottom: 1px solid var(--border); }
+.pub[hidden], .pub-group[hidden] { display: none; }
 .pub-body { min-width: 0; }
 
 .pub-figure { margin: 0; max-width: 22rem; }
@@ -381,7 +460,10 @@ a:hover .icon { stroke: currentColor; }
 /* ------------------------------- footer ------------------------------- */
 
 .site-footer { border-top: 1px solid var(--border); padding-block: 1.75rem 2.5rem; font-size: var(--text-sm); color: var(--ink-muted); }
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.contact { padding-block: 3rem 4.5rem; }
+.contact p { max-width: 34rem; font-size: var(--text-lg); color: var(--ink-soft); }
+.contact .contact-mail { max-width: none; margin-top: 1.25rem; font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.site-footer .colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
 .site-footer p { margin: 0; }
 
 /* ------------------------ no-JS fallback lists ------------------------ */
@@ -396,7 +478,9 @@ a:hover .icon { stroke: currentColor; }
 @media (min-width: 48em) {
   :root { --gutter: 2.5rem; --art-h: 17rem; }
 
-  .btn, .links a, .pub-actions .btn { min-height: 2.5rem; }
+  .btn, .links a, .pub-actions .btn, .finding-pick button, .pub-filter button { min-height: 2.5rem; }
+  .river-inner { grid-template-columns: 1fr 1.3fr; }
+  .river-story { grid-column: 1 / -1; min-height: 0; }
 
   .hero-inner { padding-top: 4.5rem; }
   .hero-text { max-width: 36rem; }
@@ -416,6 +500,9 @@ a:hover .icon { stroke: currentColor; }
 
 @media (min-width: 64em) {
   :root { --art-h: 21rem; }
+
+  .river-inner { grid-template-columns: 15rem minmax(0, 1fr) 21rem; align-items: start; }
+  .river-story { grid-column: auto; min-height: 5.2em; }
 
   /* portrait beside the text, so the text only has to clear the highest peak */
   .hero-inner { padding-bottom: calc(var(--art-h) * .9); }
@@ -463,7 +550,7 @@ a:hover .icon { stroke: currentColor; }
     --bg: #FFF; --surface: #FFF; --border: #BBB; --border-firm: #777;
     --ink: #000; --ink-soft: #000; --ink-muted: #333; --accent: #000; --icon: #000;
   }
-  .site-nav, .hero-art, .toggle-more, .pub-actions, .skip-link, .demo-frame, .demo-actions { display: none; }
+  .site-nav, .hero-art, .river, .finding-pick, .pub-filter, .toggle-more, .pub-actions, .skip-link, .demo-frame, .demo-actions { display: none; }
   .js [data-reveal] { opacity: 1; }
   .hero-inner { padding-block: 0 1rem; }
   .page { display: block; }

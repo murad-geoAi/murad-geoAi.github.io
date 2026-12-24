@@ -73,7 +73,8 @@ Resolved in favour of the PDF in each case. Worth fixing in the CV so they agree
 
 - [ ] **Teaching** and **Talks & Service** sections exist as commented-out stubs at
       the bottom of `index.html`. Uncomment and add a nav link when you have content.
-- [ ] **Open Graph image** — social previews currently use your square profile
-      photo. A 1200×630 image would look better if you ever share the link.
+- [x] **Open Graph image** — `assets/img/share.png`, drawn by `scripts/make_share_image.cjs`.
+- [ ] **Paper topics** — the filter's `topics` in `main.js` were assigned from the titles,
+      abstracts and PDFs. Check that you agree with them.
 - [ ] **Custom domain** — if you ever want one, add a `CNAME` file and set the DNS
       records; nothing else in this repo needs to change.

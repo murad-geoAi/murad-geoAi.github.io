@@ -95,6 +95,7 @@ const NEWS_VISIBLE = 6;   // how many entries show before "Show more"
                so it renders bold.
      venue     string
      status    optional — 'Preprint', 'Under review at X', 'Accepted at X'
+     topics    list of TOPICS keys (below), for the filter
      icon      id of a pixel icon in index.html's sprite (px-*). Draw new ones in
                scripts/make_dot_art.py. Defaults to 'px-access'.
      teaser    optional — path to a real figure from the paper, shown instead of
@@ -114,6 +115,7 @@ const PUBLICATIONS = [
     authors: [ME, 'Omer Mermer', 'Ibrahim Demir'],
     venue: 'EarthArXiv preprint',
     icon: 'px-access',
+    topics: ['flood'],
     links: {
       paper: 'https://eartharxiv.org/repository/view/16820/',
       doi: 'https://doi.org/10.31223/X5BK0C'
@@ -160,6 +162,7 @@ const PUBLICATIONS = [
     venue: 'Discover Sustainability',
     status: 'Journal article',
     icon: 'px-cube',
+    topics: ['uncertainty', 'validation'],
     links: {
       doi: 'https://doi.org/10.1007/s43621-026-05563-x'
     },
@@ -205,6 +208,7 @@ const PUBLICATIONS = [
     venue: 'EarthArXiv preprint',
     status: 'Preprint',
     icon: 'px-flood',
+    topics: ['flood', 'validation', 'remote'],
     links: {
       paper: 'assets/papers/leakage-aware-flood-susceptibility-2026.pdf',
       doi: 'https://doi.org/10.31223/X5JJ5S',
@@ -243,6 +247,7 @@ const PUBLICATIONS = [
     venue: 'EarthArXiv preprint',
     status: 'Under review at Canadian Geotechnical Journal',
     icon: 'px-sparse',
+    topics: ['landslide', 'validation'],
     links: {
       paper: 'assets/papers/sparsity-aware-lsm-rangamati-2026.pdf',
       doi: 'https://doi.org/10.31223/X52J42',
@@ -285,6 +290,7 @@ const PUBLICATIONS = [
     venue: 'EarthArXiv preprint',
     status: 'Preprint',
     icon: 'px-curve',
+    topics: ['landslide', 'uncertainty', 'validation'],
     links: {
       paper: 'assets/papers/bayesian-lsm-chattogram-2026.pdf',
       doi: 'https://doi.org/10.31223/X55J40',
@@ -326,6 +332,7 @@ const PUBLICATIONS = [
            'Bangladesh (APMCE 2026), Dhaka',
     status: 'Accepted at APMCE 2026',
     icon: 'px-soil',
+    topics: ['physics', 'uncertainty'],
     links: {
       paper: 'assets/papers/stochastic-pinn-consolidation-apmce-2026.pdf'
     },
@@ -365,6 +372,7 @@ const PUBLICATIONS = [
     venue: 'Environmental Monitoring and Assessment',
     status: 'Under review at Environmental Monitoring and Assessment',
     icon: 'px-leaf',
+    topics: ['validation', 'remote'],
     links: {
       code: 'https://github.com/murad-geoAi/Soft_Computing_for_NDVI_Prediction'
     },
@@ -389,6 +397,7 @@ const PUBLICATIONS = [
            'RUET, Rajshahi, Bangladesh',
     status: null,
     icon: 'px-pin',
+    topics: ['landslide'],
     links: {
       paper: 'assets/papers/landslide-inventory-hotspot-icceri-2025.pdf'
     },
@@ -425,6 +434,7 @@ const PUBLICATIONS = [
            '(ICERIE 2025), SUST, Sylhet, Bangladesh',
     status: null,
     icon: 'px-slide',
+    topics: ['landslide'],
     links: {
       paper: 'assets/papers/rangamati-dnn-lsm-icerie-2025.pdf',
       code: 'https://github.com/murad-geoAi/DL_Application_for_Landslide_Susceptibility_Mapping'
@@ -452,6 +462,17 @@ const PUBLICATIONS = [
 }`
   }
 ];
+
+/* Topics a paper can carry, in the order the filter shows them. The keys match
+   data-topic on the "What I work on" list in index.html. */
+const TOPICS = {
+  flood:       'Floods',
+  landslide:   'Landslides',
+  uncertainty: 'Uncertainty',
+  validation:  'Explainability and validation',
+  physics:     'Physics-informed',
+  remote:      'Remote sensing'
+};
 
 /* ===========================================================================
    Everything below is rendering and interaction. You should not need to edit it.
@@ -557,7 +578,7 @@ const PUBLICATIONS = [
     const bibId = nextId('bibtex');
     const parts = [];
 
-    parts.push('<article class="pub" data-reveal>');
+    parts.push('<article class="pub" data-reveal data-topics="' + esc((pub.topics || []).join(' ')) + '">');
     parts.push(teaserMarkup(pub));
     parts.push('<div class="pub-body">');
 
@@ -627,9 +648,110 @@ const PUBLICATIONS = [
     years.sort(function (a, b) { return b - a; });
 
     host.innerHTML = years.map(function (year) {
-      return '<h3 class="pub-year">' + year + '</h3>' +
-             byYear[year].map(renderPublication).join('');
+      return '<div class="pub-group"><h3 class="pub-year">' + year + '</h3>' +
+             byYear[year].map(renderPublication).join('') + '</div>';
     }).join('');
+  }
+
+  /* --------------------------- paper filter --------------------------- */
+
+  function wireFilter() {
+    const bar = document.getElementById('pub-filter');
+    const host = document.getElementById('publication-list');
+    const count = document.getElementById('pub-count');
+    if (!bar || !host) return;
+
+    const tally = function (topic) {
+      return PUBLICATIONS.filter(function (p) { return !topic || (p.topics || []).indexOf(topic) !== -1; }).length;
+    };
+    const chip = function (topic, label) {
+      return '<button type="button" data-topic="' + topic + '" aria-pressed="' + !topic + '">' +
+        esc(label) + ' <span>' + tally(topic) + '</span></button>';
+    };
+    bar.innerHTML = chip('', 'All') + Object.keys(TOPICS).filter(tally)
+      .map(function (t) { return chip(t, TOPICS[t]); }).join('');
+    bar.hidden = false;
+
+    function apply(topic) {
+      bar.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.topic === topic));
+      });
+      host.querySelectorAll('.pub').forEach(function (el) {
+        el.hidden = topic !== '' && el.dataset.topics.split(' ').indexOf(topic) === -1;
+      });
+      host.querySelectorAll('.pub-group').forEach(function (g) {
+        g.hidden = !g.querySelector('.pub:not([hidden])');
+      });
+      count.textContent = 'Showing ' + tally(topic) + ' of ' + PUBLICATIONS.length + ' papers';
+    }
+    bar.addEventListener('click', function (ev) {
+      const b = ev.target.closest('button');
+      if (b) apply(b.dataset.topic);
+    });
+
+    // Each line of "What I work on" leads to its papers.
+    document.querySelectorAll('.interests [data-topic]').forEach(function (li) {
+      const n = tally(li.dataset.topic);
+      if (!n) return;
+      const a = document.createElement('a');
+      a.href = '#publications';
+      a.textContent = n + (n === 1 ? ' paper' : ' papers');
+      a.setAttribute('aria-label', a.textContent + ' on ' + TOPICS[li.dataset.topic].toLowerCase());
+      a.addEventListener('click', function () { apply(li.dataset.topic); });
+      li.appendChild(a);
+    });
+  }
+
+  /* --------------------------- lead finding --------------------------- */
+
+  // 434 dots of about 10,000 residents (651,000 is 15.0% of those assessed).
+  // The flooded ones fill from the bottom, like water.
+  function wireFinding() {
+    const svg = document.getElementById('finding-dots');
+    const pick = document.getElementById('finding-pick');
+    const total = document.getElementById('finding-count');
+    const service = document.getElementById('finding-service');
+    if (!svg || !pick) return;
+
+    const DOTS = 434, NS = 'http://www.w3.org/2000/svg';
+    // Narrow screens get a taller field so the dots stay big enough to see.
+    const cols = window.matchMedia('(min-width: 48em)').matches ? 62 : 31;
+    const rows = DOTS / cols;
+    svg.setAttribute('viewBox', '0 0 ' + cols + ' ' + rows);
+    svg.textContent = '';
+    const dots = [];
+    for (let i = 0; i < DOTS; i++) {          // bottom row first, left to right
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', i % cols + .5);
+      c.setAttribute('cy', rows - Math.floor(i / cols) - .5);
+      c.setAttribute('r', .36);
+      c.style.transitionDelay = (i % cols) * (360 / cols) + Math.floor(i / cols) * 90 + 'ms';
+      svg.appendChild(c);
+      dots.push(c);
+    }
+    function flood(thousands) {
+      dots.forEach(function (c, i) { c.setAttribute('class', i < Math.round(thousands / 10) ? 'wet' : 'dry'); });
+    }
+
+    let current = 651;
+    pick.hidden = false;
+    pick.addEventListener('click', function (ev) {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      pick.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      current = Number(b.dataset.people);
+      total.textContent = current + ',000';
+      service.textContent = b.dataset.name;
+      flood(current);
+    });
+
+    flood(0);
+    if (!('IntersectionObserver' in window)) { flood(current); return; }
+    new IntersectionObserver(function (entries, observer) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      observer.disconnect();
+      flood(current);
+    }, { threshold: .4 }).observe(svg);
   }
 
   /* ----------------------- toggles and clipboard ----------------------- */
@@ -832,7 +954,7 @@ const PUBLICATIONS = [
         repos.forEach(function (r) { stars[r.name] = r.stargazers_count; });
         spans.forEach(function (span) {
           const n = stars[span.getAttribute('data-repo')];
-          if (typeof n === 'number') span.textContent = '★ ' + n;
+          if (n > 0) span.textContent = '★ ' + n;
         });
       })
       // Rate-limited or offline: the cards simply show no star count.
@@ -844,6 +966,8 @@ const PUBLICATIONS = [
   function init() {
     renderNews();
     renderPublications();
+    wireFilter();
+    wireFinding();
     wireToggles();
     wireNav();
     wireGauge();

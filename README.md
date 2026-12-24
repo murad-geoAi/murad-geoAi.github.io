@@ -59,6 +59,7 @@ they appear in array order — so put new papers at the top.
   authors: ['Some Coauthor', ME, 'Another Coauthor'],   // ME renders bold
   venue: 'Journal or conference name, location',
   status: 'Under review at Journal Name',   // or 'Preprint', 'Accepted at X', or null
+  topics: ['flood'],  // which filter buttons it appears under; keys are in TOPICS in main.js
   icon: 'px-pin',   // pixel icon; draw new ones in scripts/make_dot_art.py
   links: {
     paper: 'assets/papers/my-paper-2027.pdf',

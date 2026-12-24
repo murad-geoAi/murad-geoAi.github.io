@@ -15,13 +15,14 @@ from pathlib import Path
 IMG = Path(__file__).resolve().parent.parent / "assets" / "img"
 INK = "#ECEBE3"          # == --ink in assets/css/style.css
 WATER_INK = "#8CC7D9"    # == --accent
+LAMP = "#E58B62"         # == --icon: whatever still works
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
 
-def dots(points, width):
+def dots(points, width, attrs=""):
     """Zero-length round-capped strokes: the most compact way to write dots."""
     d = "".join(f"M{x} {y}h0" for x, y in sorted(points))
-    return f'<path stroke-width="{width}" d="{d}"/>'
+    return f'<path {attrs + " " if attrs else ""}stroke-width="{width}" d="{d}"/>'
 
 
 def svg(w, h, scale, body, color):
@@ -35,18 +36,30 @@ def svg(w, h, scale, body, color):
 # (--art-h * 100 / H) depends on that and on H.
 W, H, WATER = 200, 48, 33
 
-TOWN = {                                      # column -> art; '#' heavy, '+' light
-    118: ["...##...", "..#++#..", ".#++++#.", "#++++++#", "#+##+++#", "#+##+++#", "#++++++#"],
-    131: ["############", "#++++++++++#", "#++++##++++#", "#++++##++++#", "#++######++#",
-          "#++######++#", "#++++##++++#", "#++++##++++#", "#++++++++++#", "#+##++++##+#",
-          "#+##++++##+#", "#++++++++++#"],
-    148: ["..##..", ".#++#.", "#++++#", "#+##+#", "#+##+#"],
-    160: ["...##...", "..#++#..", ".#++++#.", "#++++++#", "#+++##+#", "#+++##+#"],
+TOWN = {                       # column -> (bottom row, art); '#' heavy, 'o' lit window, '+' empty
+    104: (33, ["..##..", ".#++#.", "#++++#", "#+oo+#", "#+oo+#"]),
+    112: (33, ["...##...", "..#++#..", ".#++++#.", "#++++++#", "#+oo+++#", "#+oo+++#", "#++++++#"]),
+    131: (27, ["############", "#++++++++++#", "#++++oo++++#", "#++++oo++++#", "#++oooooo++#",
+               "#++oooooo++#", "#++++oo++++#", "#++++oo++++#", "#++++++++++#", "#+##++++##+#",
+               "#+##++++##+#", "#++++++++++#"]),
 }
 
 
+def ground(x):
+    """The road's row: along the low street, then up a knoll to the hospital.
+    assets/js/river.js floods the street (row 34) at flood stage; the knoll
+    (row 28) stays dry even at the 1927 record."""
+    if 129 <= x <= 144:
+        return 28
+    if 120 <= x < 129:
+        return 34 - round(6 * (x - 120) / 9)
+    if 144 < x <= 153:
+        return 28 + round(6 * (x - 144) / 9)
+    return 34
+
+
 def land():
-    light, heavy, taken = set(), set(), set()
+    light, heavy, lamps, taken = set(), set(), set(), set()
     tau = 2 * math.pi
 
     def bump(x, c, w):
@@ -54,18 +67,29 @@ def land():
         return max(0.0, 1 - d / w)
 
     front = lambda x: 20 * bump(x, 34, 26) + 13 * bump(x, 66, 20) + 9 * bump(x, 4, 18) + math.sin(tau * x / 25)
-    back = lambda x: 25 * bump(x, 52, 30) + 17 * bump(x, 14, 26) + 10 * bump(x, 90, 26) + 8 * bump(x, 186, 24) \
+    back = lambda x: 25 * bump(x, 52, 30) + 17 * bump(x, 14, 26) + 10 * bump(x, 84, 18) + 8 * bump(x, 186, 24) \
         + 1.3 * math.sin(tau * x / 20)
 
-    for col, art in TOWN.items():
+    for col, (bottom, art) in TOWN.items():
         for r, row in enumerate(art):
             for c, ch in enumerate(row):
-                p = (col + c, WATER - len(art) + 1 + r)
+                p = (col + c, bottom - len(art) + 1 + r)
                 if ch == ".":
                     continue
                 taken.add(p)
                 if ch == "#":
                     heavy.add(p)
+                elif ch == "o":
+                    lamps.add(p)
+
+    road = {(x, ground(x)) for x in range(102, 131)}
+    for x in range(120, 154):                 # the knoll, thinning downward
+        for y in range(ground(x), 34):
+            if (x, y) in road:
+                continue
+            taken.add((x, y))
+            if (BAYER[y % 4][x % 4] + .5) / 16 < .62 - .09 * (y - ground(x)):
+                light.add((x, y))
 
     for ridge, gain in ((front, 1.0), (back, .62)):
         for x in range(W):
@@ -90,7 +114,9 @@ def land():
         p = (rng.randrange(W), rng.randrange(0, 14))
         if p not in taken:
             light.add(p)
-    return svg(W, H, 8, dots(light - heavy, .28) + dots(heavy, .56), INK)
+    # assets/js/river.js reads these layers by id to light the town and flood it
+    return svg(W, H, 8, dots(light - heavy - road, .28, 'id="light"') + dots(heavy, .56, 'id="heavy"')
+               + dots(road, .34, 'id="road"') + dots(lamps, .56, f'id="lamps" stroke="{LAMP}"'), INK)
 
 
 def water():

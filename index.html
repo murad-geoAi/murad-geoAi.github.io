@@ -11,15 +11,37 @@
 <meta property="og:title" content="Golam Murad">
 <meta property="og:description" content="PhD student in River-Coastal Science and Engineering at Tulane University. Geospatial AI for natural hazards and uncertainty-aware deep learning.">
 <meta property="og:url" content="https://murad-geoAi.github.io/">
-<meta property="og:image" content="https://murad-geoAi.github.io/assets/img/profile.jpg">
-<meta property="og:image:width" content="600">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Golam Murad outside the Tulane Downtown building in New Orleans.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://murad-geoAi.github.io/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golam Murad, drawn in dots, standing in a flooded town beside a hospital.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131512">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261227">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Golam Murad",
+    "url": "https://murad-geoAi.github.io/",
+    "image": "https://murad-geoAi.github.io/assets/img/profile.jpg",
+    "jobTitle": "PhD student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Tulane University", "url": "https://tulane.edu" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Chittagong University of Engineering & Technology", "url": "https://www.cuet.ac.bd" },
+    "knowsAbout": ["Flood impact on critical infrastructure", "Geospatial AI", "Landslide susceptibility mapping", "Uncertainty quantification", "Physics-informed neural networks"],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=_K3uQXEAAAAJ",
+      "https://orcid.org/0009-0006-7232-1788",
+      "https://github.com/murad-geoAi",
+      "https://www.linkedin.com/in/golammurad"
+    ]
+  }
+}
+</script>
 <!-- Marks JS as running so scroll-reveal may hide content; without it everything stays visible. -->
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -95,6 +117,21 @@
   </div>
 </header>
 
+<!-- The river panel: assets/js/river.js shows it once the live hero is running. -->
+<section class="river" id="river" aria-label="Raise the river" hidden>
+  <div class="wrap river-inner">
+    <p class="river-reading"><output id="river-value" for="river-stage"></output>
+      <span id="river-source"></span></p>
+    <div class="river-control">
+      <label for="river-stage">Raise the river</label>
+      <input type="range" id="river-stage" min="0" max="47.3" step="0.1" value="18">
+      <div class="river-marks" aria-hidden="true"><span style="left:74%">35 ft, flood stage</span><span style="left:100%">1927</span></div>
+    </div>
+    <p class="river-story"><span id="river-story" aria-live="polite"></span>
+      <button type="button" class="text-btn" id="river-reset" hidden>Back to today's level</button></p>
+  </div>
+</section>
+
 <div class="wrap page">
 
 <!-- ============================= NAV ============================= -->
@@ -134,15 +171,37 @@
 </section>
 
 <!-- ============================= INTERESTS ============================= -->
-<section id="interests" data-reveal>
-  <h2>Research interests</h2>
+<section id="interests">
+  <h2>Research</h2>
+  <article class="finding" aria-labelledby="finding-title">
+    <h3 id="finding-title">A 100-year flood would cut about <strong id="finding-count">651,000</strong> people in Louisiana off from timely <span id="finding-service">hospital care</span></h3>
+    <div class="finding-pick" id="finding-pick" role="group" aria-label="Service" hidden>
+      <button type="button" aria-pressed="true" data-people="651" data-name="hospital care">Hospitals</button>
+      <button type="button" aria-pressed="false" data-people="588" data-name="access to schools">Schools</button>
+      <button type="button" aria-pressed="false" data-people="556" data-name="fire and EMS response">Fire and EMS</button>
+    </div>
+    <!-- 434 dots, 62 across. main.js redraws them one by one; this is the version without it. -->
+    <svg class="finding-dots" id="finding-dots" viewBox="0 0 62 7" role="img" aria-label="Field of 434 dots, about 10,000 residents each. The flooded dots at the bottom are the people who lose access.">
+      <defs>
+        <pattern id="dot-dry" width="1" height="1" patternUnits="userSpaceOnUse"><circle class="dry" cx=".5" cy=".5" r=".16"/></pattern>
+        <pattern id="dot-wet" width="1" height="1" patternUnits="userSpaceOnUse"><circle class="wet" cx=".5" cy=".5" r=".36"/></pattern>
+      </defs>
+      <path fill="url(#dot-dry)" d="M0 0h62v5h-3v1h-59z"/><path fill="url(#dot-wet)" d="M59 5h3v2h-62v-1h59z"/>
+    </svg>
+    <p class="note">Each dot is about 10,000 of the residents we assessed. Blue dots miss the drive-time target or lose every route.</p>
+    <p>For hospitals, closed roads account for nearly all of that loss, not flooded buildings. Of the 5,218 essential
+      facilities we studied, 518 stop working. The others can stay open and still be out of reach.
+      <a href="https://doi.org/10.31223/X5BK0C" rel="noopener">Read the preprint</a> or
+      <a href="#demo">flood a town yourself</a>.</p>
+  </article>
+  <h3 class="sub">What I work on</h3>
   <ul class="interests">
-    <li>Flood susceptibility and impact modeling for critical infrastructure</li>
-    <li>Uncertainty quantification and approximate Bayesian deep learning for geohazards</li>
-    <li>Physics-informed neural networks for geotechnical and hydrological inverse problems</li>
-    <li>Explainable AI and spatially honest validation for geospatial prediction</li>
-    <li>Landslide susceptibility mapping under sparse and spatially clustered inventories</li>
-    <li>Remote sensing and Google Earth Engine workflows for hazard datasets</li>
+    <li data-topic="flood">Flood susceptibility and impact modeling for critical infrastructure</li>
+    <li data-topic="uncertainty">Uncertainty quantification and approximate Bayesian deep learning for geohazards</li>
+    <li data-topic="physics">Physics-informed neural networks for geotechnical and hydrological inverse problems</li>
+    <li data-topic="validation">Explainable AI and spatially honest validation for geospatial prediction</li>
+    <li data-topic="landslide">Landslide susceptibility mapping under sparse and spatially clustered inventories</li>
+    <li data-topic="remote">Remote sensing and Google Earth Engine workflows for hazard datasets</li>
   </ul>
 </section>
 
@@ -187,6 +246,8 @@
 <section id="publications">
   <h2>Publications</h2>
   <p class="note">Author list as published; my name in bold. <a href="https://scholar.google.com/citations?user=_K3uQXEAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a> has the full record.</p>
+  <div class="pub-filter" id="pub-filter" role="group" aria-label="Filter papers by topic" hidden></div>
+  <p class="visually-hidden" id="pub-count" aria-live="polite"></p>
   <div id="publication-list"></div>
   <noscript>
     <h3 class="pub-year">2026</h3>
@@ -324,12 +385,18 @@
 
 <!-- ============================= FOOTER ============================= -->
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap contact" id="contact">
+    <h2>Get in touch</h2>
+    <p>If you work on flood access, geohazards or models that admit what they don't know, I would like to hear from you.</p>
+    <p class="contact-mail"><a href="mailto:golammurad19@gmail.com">golammurad19@<wbr>gmail.com</a></p>
+  </div>
+  <div class="wrap colophon">
     <p>&copy; 2026 Golam Murad. Last updated <time datetime="2026-12-24">24 December 2026</time>.</p>
     <p><a href="https://github.com/murad-geoAi/murad-geoAi.github.io" rel="noopener">Source for this site</a></p>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261226"></script>
+<script src="assets/js/main.js?v=20261228"></script>
+<script src="assets/js/river.js?v=20261228"></script>
 </body>
 </html>
