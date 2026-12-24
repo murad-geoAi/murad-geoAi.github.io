@@ -252,6 +252,8 @@ a:hover .icon { stroke: currentColor; }
 /* ------------------------------- about ------------------------------- */
 
 #about h2 + p { color: var(--ink); font-size: var(--text-lg); line-height: 1.6; }
+/* justified at the owner's request; hyphens keep the word gaps even */
+#about p { text-align: justify; hyphens: auto; hyphenate-limit-chars: 9 4 4; }
 
 .interests { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
 .interests li { padding-block: .7rem; border-top: 1px solid var(--border); }
