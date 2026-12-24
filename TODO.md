@@ -44,9 +44,11 @@ the following is on the site on your word alone and should be double-checked:
 - [ ] **Vegetation dynamics paper has no abstract and no PDF.** There is no
       manuscript for it in `Paper/`, so the entry has `abstract: null` and no Paper
       button. Add both when available.
-- [ ] **No DOI for the flood susceptibility preprint** (Mahmud, Murad, Rahman).
-      The PDF states it is an EarthArXiv preprint but carries no DOI. Add a `doi`
-      key to its `links` when EarthArXiv assigns one.
+- [x] DOI for the flood susceptibility preprint: `10.31223/X5JJ5S`, added.
+- [ ] **ICCERI 2025 PDF is out of date.** Google Scholar and the ResearchGate copy
+      list Mukta Banu as fifth author; the site now does too, but
+      `assets/papers/landslide-inventory-hotspot-icceri-2025.pdf` still shows five
+      authors without them. Replace it with the published version.
 
 ## Status labels to confirm
 
@@ -64,6 +66,8 @@ Resolved in favour of the PDF in each case. Worth fixing in the CV so they agree
 - [ ] The Bayesian LSM paper: your CV lists the third author as **"S. Mahmud"** and
       the region as "Chittagong Metropolitan Hill System". The manuscript says
       **"Shafiq Mahmud"** and **"Chattogram"**. The site uses the manuscript.
+      Author *order* follows Google Scholar and the EarthArXiv record (Murad, Rahman,
+      Srabony, Mahmud); the PDF cover sheet lists Rahman last.
 - [ ] The vegetation dynamics paper: your CV lists **"S. Das"**. No manuscript was
       available to expand the initial. The site shows "S. Das".
 - [ ] Your CV omits the flood susceptibility preprint, on which you are second

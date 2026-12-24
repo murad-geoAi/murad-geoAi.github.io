@@ -16,6 +16,17 @@
 
 const NEWS = [
   {
+    date: 'Dec 2026',
+    html: 'Preprint on flood impacts to essential facilities and access to services in Louisiana ' +
+          'posted to <a href="https://doi.org/10.31223/X5BK0C" rel="noopener">EarthArXiv</a>.'
+  },
+  {
+    date: 'Dec 2026',
+    html: 'Our paper on calibrated Bayesian neural networks for screening ultra-high-performance ' +
+          'concrete mixes was published in ' +
+          '<a href="https://doi.org/10.1007/s43621-026-05563-x" rel="noopener">Discover Sustainability</a>.'
+  },
+  {
     date: 'Nov 2026',
     html: '<strong>Third place</strong> for <a href="#hospital-access-award">Flood Disruption to Hospital Access in Louisiana</a>, mapping flood impacts on hospital access statewide.'
   },
@@ -86,7 +97,8 @@ const NEWS_VISIBLE = 6;   // how many entries show before "Show more"
      status    optional — 'Preprint', 'Under review at X', 'Accepted at X'
      teaser    optional — path to a 16:9 JPG, e.g. 'assets/img/teasers/foo.jpg',
                with resized siblings foo-480.webp and foo-960.webp next to it.
-               Leave null for a placeholder box.
+     icon      optional — id of a pixel icon in index.html's sprite, shown when
+               there is no teaser. With neither, the tile shows 'px-access'.
      teaserAlt alt text for the teaser; required whenever `teaser` is set.
      links     optional — { paper, code, doi, arxiv, slides, ... }
      abstract  optional string
@@ -101,10 +113,34 @@ const PUBLICATIONS = [
     title: 'Flood Impacts on Essential Facilities and Access to Services in Louisiana',
     authors: [ME, 'Omer Mermer', 'Ibrahim Demir'],
     venue: 'EarthArXiv preprint',
+    icon: 'px-access',
     links: {
       paper: 'https://eartharxiv.org/repository/view/16820/',
       doi: 'https://doi.org/10.31223/X5BK0C'
     },
+    abstract:
+      'Flooding can sever access to critical infrastructure including hospitals, fire stations, and ' +
+      'schools even when the facilities themselves remain undamaged. This study introduces a ' +
+      'statewide, depth-based framework that links essential-facility functionality to road-network ' +
+      'accessibility across the 64 parishes of Louisiana (road access measured in 57). For the ' +
+      '100-yr and 500-yr scenarios, coastal and inland flood depths were analyzed together per ' +
+      'scenario, with the coastal depth taking priority where available. For 5,218 facilities of ' +
+      'nine types, flood-zone exposure, depth, HAZUS functionality, restoration time, and damage ' +
+      'were assessed. Routing accounted for road closures and facility functionality. Drive times ' +
+      'between assessed blocks and working facilities were compared with dry-day times and service- ' +
+      'specific targets. At the 100-yr level, 644 facilities are flooded at 0.5 ft or more, and 518 ' +
+      'become non-functional, 340 of them in the coastal zone. Across the five building types, ' +
+      'direct damages are estimated at approximately USD 2.0 billion (2022 dollars), while maximum ' +
+      'restoration times total 261,780 facility-days, inclusive of flooded structures that remain ' +
+      'functional. About 651,000 people, 15.0% of the assessed population in the study region, ' +
+      'exceed the drive-time target for hospital care or lose all routes within the search limit. ' +
+      'The corresponding counts for fire stations, EMS and schools are about 556,000 and 588,000, ' +
+      'respectively. With facility function judged from building depth alone, road closures ' +
+      'reproduce nearly all of this loss. The share with hospital access loss is lowest in the most ' +
+      'socially vulnerable quartile, and Houma–Bayou Cane–Thibodaux has the highest share of non- ' +
+      'functional facilities among the 10 metro areas. It also has the highest share of assessed ' +
+      'residents with hospital access loss among areas ranked for access. Flood mitigation planning ' +
+      'should therefore consider both facilities and the roads that serve them.',
     bibtex:
 `@misc{murad2026louisiana,
   title     = {Flood Impacts on Essential Facilities and Access to Services in Louisiana},
@@ -113,6 +149,90 @@ const PUBLICATIONS = [
   publisher = {EarthArXiv},
   doi       = {10.31223/X5BK0C},
   note      = {Preprint}
+}`
+  },
+
+  {
+    year: 2026,
+    title: 'Leave Publication Out Evaluation and Probabilistic Candidate Screening of Ultra High ' +
+           'Performance Concrete Mixes Using a Calibrated Bayesian Neural Network Ensemble',
+    authors: ['Shotabdy Chowdhury Srabony', ME, 'G. M. Sadiqul Islam'],
+    venue: 'Discover Sustainability',
+    status: 'Journal article',
+    icon: 'px-cube',
+    links: {
+      doi: 'https://doi.org/10.1007/s43621-026-05563-x'
+    },
+    abstract:
+      'ACI 239R-18 specifies a minimum 28-day compressive strength of 150 MPa for ultra-high- ' +
+      'performance concrete (UHPC), along with durability and tensile requirements. However, the ' +
+      'design of such mixes still relies on laboratory trials. This study examined the feasibility ' +
+      'of predicting and screening UHPC mixes using a calibrated Bayesian neural network trained on ' +
+      'studies not included in its training data. A five-member gated residual network Bayesian ' +
+      'neural network (GRN-BNN) ensemble with Monte Carlo dropout, a Student-t likelihood, and ' +
+      'Student-t temperature scaling was trained on 1,927 mixes from 161 publications. It was ' +
+      'compared on identical folds with deep ensembles, conformal prediction, quantile regression, ' +
+      'a Gaussian process, and gradient-boosted trees. In a random five-fold validation, the ' +
+      'ensemble achieved an RMSE of 14.9 MPa (R² = 0.835). With the whole publications withheld, ' +
+      'RMSE increased to 27.2 MPa (R² = 0.449). CatBoost gave the highest point accuracy (R² = ' +
+      '0.539). However, the paired difference was not statistically significant (ΔR² = +0.090, 95% ' +
+      'CI -0.021 to +0.225), and it generalized better to publications from 2023 to 2025. ' +
+      'Calibration covered nominal 95% intervals from 0.676 to 0.959, at a mean width of 148.9 MPa. ' +
+      'The predictive spread tracked error under random splitting (Spearman ρ = 0.43) but not ' +
+      'across publications (ρ = 0.02). Therefore, it does not indicate which individual mix is more ' +
+      'reliable. Within held-out publications, the ensemble ordered 75.5% of mix pairs correctly, ' +
+      'against 62.8% for a fiber-dosage rule. A multi-start SLSQP routine returned candidate mixes ' +
+      'for target strengths of 120 to 200 MPa, and nearby measured mixes supported the predicted ' +
+      'strengths only at 150 MPa. Curing temperature and fiber dosage were found to be the most ' +
+      'important features in the model.',
+    bibtex:
+`@article{srabony2026uhpc,
+  title   = {Leave publication out evaluation and probabilistic candidate screening of
+             ultra high performance concrete mixes using a calibrated Bayesian neural
+             network ensemble},
+  author  = {Srabony, Shotabdy Chowdhury and Murad, Golam and Islam, G. M. Sadiqul},
+  journal = {Discover Sustainability},
+  year    = {2026},
+  doi     = {10.1007/s43621-026-05563-x}
+}`
+  },
+
+  {
+    year: 2026,
+    title: 'Enhancing the Generalization of Flood Susceptibility Models: A Leakage-Aware ' +
+           'Ensemble Framework for Deltaic Landscapes',
+    authors: ['Shafiq Mahmud', ME, 'Md. Aftabur Rahman'],
+    venue: 'EarthArXiv preprint',
+    status: 'Preprint',
+    teaser: 'assets/img/teasers/leakage-aware-flood-susceptibility-2026.jpg',
+    teaserAlt: 'Illustrative graphic: glowing river delta landscape beneath a neural network diagram, with flood susceptibility levels, probability curves and a confusion matrix.',
+    links: {
+      paper: 'assets/papers/leakage-aware-flood-susceptibility-2026.pdf',
+      doi: 'https://doi.org/10.31223/X5JJ5S',
+      code: 'https://github.com/murad-geoAi/ml_flood_susceptibility_mapping'
+    },
+    abstract:
+      'Flood susceptibility mapping is a cornerstone of disaster risk reduction in low-lying deltaic ' +
+      'regions, yet conventional machine learning applications frequently suffer from spatial data ' +
+      'leakage, producing inflated performance metrics and unreliable hazard predictions. This study ' +
+      'develops a leakage-aware machine learning framework for the Greater Noakhali region of ' +
+      'Bangladesh. Using a flood inventory derived from Sentinel-1 SAR imagery of the catastrophic ' +
+      'August 2024 event, twelve spatially explicit topographic, hydrological and anthropogenic ' +
+      'conditioning factors were integrated, and eight ensemble algorithms were evaluated under a ' +
+      '10-fold blocked spatial cross-validation strategy. The spatially constrained evaluation gave ' +
+      'realistic performance estimates in contrast to the optimistic ROC-AUC values typical of random ' +
+      'splits, with random forest showing the highest generalization (ROC-AUC = 0.627) and XGBoost the ' +
+      'best precision-recall balance (F1 = 0.451). SHAP analysis identified land use, vegetation ' +
+      'density (NDVI) and drainage density as the primary drivers of flood susceptibility in this ' +
+      'coastal tract.',
+    bibtex:
+`@article{mahmud2026flood,
+  title   = {Enhancing the Generalization of Flood Susceptibility Models: A
+             Leakage-Aware Ensemble Framework for Deltaic Landscapes},
+  author  = {Mahmud, Shafiq and Murad, Golam and Rahman, Md. Aftabur},
+  journal = {EarthArXiv preprint},
+  year    = {2026},
+  doi     = {10.31223/X5JJ5S}
 }`
   },
 
@@ -163,7 +283,7 @@ const PUBLICATIONS = [
     year: 2026,
     title: 'Uncertainty-Aware Bayesian Machine Learning for Landslide Susceptibility Mapping in ' +
            'the Chattogram Metropolitan Hill System, Bangladesh',
-    authors: [ME, 'Shotabdy Chowdhury Srabony', 'Shafiq Mahmud', 'Md. Aftabur Rahman'],
+    authors: [ME, 'Md. Aftabur Rahman', 'Shotabdy Chowdhury Srabony', 'Shafiq Mahmud'],
     venue: 'EarthArXiv preprint',
     status: 'Preprint',
     teaser: 'assets/img/teasers/bayesian-lsm-chattogram-2026.jpg',
@@ -192,35 +312,11 @@ const PUBLICATIONS = [
 `@article{murad2026bayesian,
   title   = {Uncertainty-Aware Bayesian Machine Learning for Landslide Susceptibility
              Mapping in the Chattogram Metropolitan Hill System, Bangladesh},
-  author  = {Murad, Golam and Srabony, Shotabdy Chowdhury and Mahmud, Shafiq
-             and Rahman, Md. Aftabur},
+  author  = {Murad, Golam and Rahman, Md. Aftabur and Srabony, Shotabdy Chowdhury
+             and Mahmud, Shafiq},
   journal = {EarthArXiv preprint},
   year    = {2026},
   doi     = {10.31223/X55J40}
-}`
-  },
-
-  {
-    year: 2026,
-    title: 'Advanced Machine Learning and Explainable AI for Predicting Vegetation Dynamics: ' +
-           'A Case Study for Chittagong Division, Bangladesh',
-    authors: [ME, 'Md. Aftabur Rahman', 'S. Das'],
-    venue: 'Environmental Monitoring and Assessment',
-    status: 'Under review at Environmental Monitoring and Assessment',
-    teaser: 'assets/img/teasers/vegetation-dynamics-xai-2026.jpg',
-    teaserAlt: 'Illustrative graphic: forested 3D landscape beneath a neural network diagram, with panels on NDVI input data and explainable-AI feature attribution.',
-    links: {
-      code: 'https://github.com/murad-geoAi/Soft_Computing_for_NDVI_Prediction'
-    },
-    // No manuscript PDF available yet — abstract omitted rather than invented.
-    abstract: null,
-    bibtex:
-`@unpublished{murad2026vegetation,
-  title  = {Advanced Machine Learning and Explainable AI for Predicting Vegetation
-            Dynamics: A Case Study for Chittagong Division, Bangladesh},
-  author = {Murad, Golam and Rahman, Md. Aftabur and Das, S.},
-  year   = {2026},
-  note   = {Under review at Environmental Monitoring and Assessment}
 }`
   },
 
@@ -267,38 +363,25 @@ const PUBLICATIONS = [
 
   {
     year: 2026,
-    title: 'Enhancing the Generalization of Flood Susceptibility Models: A Leakage-Aware ' +
-           'Ensemble Framework for Deltaic Landscapes',
-    authors: ['Shafiq Mahmud', ME, 'Md. Aftabur Rahman'],
-    venue: 'EarthArXiv preprint',
-    status: 'Preprint',
-    teaser: 'assets/img/teasers/leakage-aware-flood-susceptibility-2026.jpg',
-    teaserAlt: 'Illustrative graphic: glowing river delta landscape beneath a neural network diagram, with flood susceptibility levels, probability curves and a confusion matrix.',
+    title: 'Advanced Machine Learning and Explainable AI for Predicting Vegetation Dynamics: ' +
+           'A Case Study for Chittagong Division, Bangladesh',
+    authors: [ME, 'Md. Aftabur Rahman', 'S. Das'],
+    venue: 'Environmental Monitoring and Assessment',
+    status: 'Under review at Environmental Monitoring and Assessment',
+    teaser: 'assets/img/teasers/vegetation-dynamics-xai-2026.jpg',
+    teaserAlt: 'Illustrative graphic: forested 3D landscape beneath a neural network diagram, with panels on NDVI input data and explainable-AI feature attribution.',
     links: {
-      paper: 'assets/papers/leakage-aware-flood-susceptibility-2026.pdf',
-      code: 'https://github.com/murad-geoAi/ml_flood_susceptibility_mapping'
+      code: 'https://github.com/murad-geoAi/Soft_Computing_for_NDVI_Prediction'
     },
-    abstract:
-      'Flood susceptibility mapping is a cornerstone of disaster risk reduction in low-lying deltaic ' +
-      'regions, yet conventional machine learning applications frequently suffer from spatial data ' +
-      'leakage, producing inflated performance metrics and unreliable hazard predictions. This study ' +
-      'develops a leakage-aware machine learning framework for the Greater Noakhali region of ' +
-      'Bangladesh. Using a flood inventory derived from Sentinel-1 SAR imagery of the catastrophic ' +
-      'August 2024 event, twelve spatially explicit topographic, hydrological and anthropogenic ' +
-      'conditioning factors were integrated, and eight ensemble algorithms were evaluated under a ' +
-      '10-fold blocked spatial cross-validation strategy. The spatially constrained evaluation gave ' +
-      'realistic performance estimates in contrast to the optimistic ROC-AUC values typical of random ' +
-      'splits, with random forest showing the highest generalization (ROC-AUC = 0.627) and XGBoost the ' +
-      'best precision-recall balance (F1 = 0.451). SHAP analysis identified land use, vegetation ' +
-      'density (NDVI) and drainage density as the primary drivers of flood susceptibility in this ' +
-      'coastal tract.',
+    // No manuscript PDF available yet — abstract omitted rather than invented.
+    abstract: null,
     bibtex:
-`@article{mahmud2026flood,
-  title   = {Enhancing the Generalization of Flood Susceptibility Models: A
-             Leakage-Aware Ensemble Framework for Deltaic Landscapes},
-  author  = {Mahmud, Shafiq and Murad, Golam and Rahman, Md. Aftabur},
-  journal = {EarthArXiv preprint},
-  year    = {2026}
+`@unpublished{murad2026vegetation,
+  title  = {Advanced Machine Learning and Explainable AI for Predicting Vegetation
+            Dynamics: A Case Study for Chittagong Division, Bangladesh},
+  author = {Murad, Golam and Rahman, Md. Aftabur and Das, S.},
+  year   = {2026},
+  note   = {Under review at Environmental Monitoring and Assessment}
 }`
   },
 
@@ -306,7 +389,7 @@ const PUBLICATIONS = [
     year: 2025,
     title: 'Comprehensive Landslide Inventory and Hotspot Analysis in the Chittagong Hill Tracts ' +
            'of Southeastern Bangladesh',
-    authors: [ME, 'Nawrin Nawar', 'Hamim Ashrafi', 'Debajit Das Gupta', 'Md. Aftabur Rahman'],
+    authors: [ME, 'Nawrin Nawar', 'Hamim Ashrafi', 'Debajit Das Gupta', 'Mukta Banu', 'Md. Aftabur Rahman'],
     venue: 'International Conference on Civil Engineering Research &amp; Innovations (ICCERI 2025), ' +
            'RUET, Rajshahi, Bangladesh',
     status: null,
@@ -332,7 +415,7 @@ const PUBLICATIONS = [
   title     = {Comprehensive Landslide Inventory and Hotspot Analysis in the
                Chittagong Hill Tracts of Southeastern Bangladesh},
   author    = {Murad, Golam and Nawar, Nawrin and Ashrafi, Hamim and
-               Gupta, Debajit Das and Rahman, Md. Aftabur},
+               Gupta, Debajit Das and Banu, Mukta and Rahman, Md. Aftabur},
   booktitle = {Proceedings of the International Conference on Civil Engineering
                Research and Innovations (ICCERI 2025)},
   address   = {Rajshahi, Bangladesh},
@@ -433,8 +516,8 @@ const PUBLICATIONS = [
     }).join(', ');
   }
 
-  // Rendered widths: 22rem cap on mobile, 13rem column at 48em, 15rem at 80em.
-  const TEASER_SIZES = '(min-width: 80em) 15rem, (min-width: 48em) 13rem, 22rem';
+  // Rendered widths: 22rem cap on mobile, 14rem column from 48em.
+  const TEASER_SIZES = '(min-width: 48em) 14rem, 22rem';
 
   function teaserMarkup(pub) {
     if (pub.teaser) {
@@ -453,8 +536,9 @@ const PUBLICATIONS = [
              '<figcaption class="pub-figure-note" aria-hidden="true">Illustration</figcaption>' +
              '</figure>';
     }
-    // No figure yet: a labelled box that keeps the layout final.
-    return '<div class="pub-teaser is-placeholder" aria-hidden="true">Figure<br>coming soon</div>';
+    // No figure: a pixel-icon tile keeps the column aligned.
+    return '<div class="pub-teaser pub-tile" aria-hidden="true"><svg focusable="false">' +
+             '<use href="#' + esc(pub.icon || 'px-access') + '"/></svg></div>';
   }
 
   const LINK_LABELS = {
@@ -487,11 +571,12 @@ const PUBLICATIONS = [
     parts.push(teaserMarkup(pub));
     parts.push('<div class="pub-body">');
 
-    // Title links to the paper when there is one.
+    // Title links to the paper, or failing that its DOI.
     const titleHtml = esc(pub.title);
+    const titleHref = pub.links && (pub.links.paper || pub.links.doi);
     parts.push('<h3 class="pub-title">' +
-      (pub.links && pub.links.paper
-        ? '<a href="' + esc(pub.links.paper) + '">' + titleHtml + '</a>'
+      (titleHref
+        ? '<a href="' + esc(titleHref) + '">' + titleHtml + '</a>'
         : titleHtml) +
       '</h3>');
 
@@ -677,6 +762,46 @@ const PUBLICATIONS = [
     }, { passive: true });
   }
 
+  /* ------------------------ staff-gauge water level ------------------------ */
+
+  // The desktop nav is drawn as a river staff gauge; --read (0 to 1) is its level.
+  function wireGauge() {
+    const nav = document.getElementById('nav');
+    const main = document.getElementById('main');
+    if (!nav || !main) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const box = main.getBoundingClientRect();
+      const span = box.height - window.innerHeight;
+      const read = span > 0 ? Math.min(1, Math.max(0, -box.top / span)) : 1;
+      nav.style.setProperty('--read', read.toFixed(3));
+    }
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
+  /* ------------------------------ lab frame ------------------------------ */
+
+  // Fit the embedded lab to its content so it never scrolls inside the page.
+  function wireLabFrame() {
+    const frame = document.querySelector('.demo-frame iframe');
+    if (!frame || !('ResizeObserver' in window)) return;
+    function watch() {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.querySelector('main')) return;   // not loaded yet (lazy)
+      new ResizeObserver(function () {
+        frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px';
+      }).observe(doc.body);
+    }
+    frame.addEventListener('load', watch);
+    watch();
+  }
+
   /* ------------------------------ reveal ------------------------------ */
 
   function wireReveal() {
@@ -731,6 +856,8 @@ const PUBLICATIONS = [
     renderPublications();
     wireToggles();
     wireNav();
+    wireGauge();
+    wireLabFrame();
     wireReveal();
     loadStars();
   }

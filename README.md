@@ -59,7 +59,7 @@ they appear in array order — so put new papers at the top.
   authors: ['Some Coauthor', ME, 'Another Coauthor'],   // ME renders bold
   venue: 'Journal or conference name, location',
   status: 'Under review at Journal Name',   // or 'Preprint', 'Accepted at X', or null
-  teaser: 'assets/img/teasers/my-figure.jpg',    // or null for a placeholder box
+  teaser: 'assets/img/teasers/my-figure.jpg',    // or null for a pixel-icon tile (optional `icon`)
   teaserAlt: 'What the figure shows, for screen readers.',
   links: {
     paper: 'assets/papers/my-paper-2027.pdf',
@@ -95,8 +95,7 @@ Notes:
   py -c "from PIL import Image as I; im=I.open('assets/img/teasers/my-figure.jpg'); [im.resize((w, round(im.height*w/im.width)), I.LANCZOS).save(f'assets/img/teasers/my-figure-{w}.webp', quality=78, method=6) for w in (480, 960)]"
   ```
 
-  Teasers are captioned "Illustration". Without one you get a neutral "Figure
-  coming soon" box and the layout is unchanged.
+  Teasers are captioned "Illustration". Without one you get a neutral pixel-icon tile and the layout is unchanged.
 
 ## Add a news item
 

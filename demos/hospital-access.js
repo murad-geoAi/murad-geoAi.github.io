@@ -26,23 +26,23 @@
     const map = $('network');
     Array.from(map.children).filter(el => !['title','desc'].includes(el.tagName)).forEach(el => el.remove());
     // Illustrative hazard corridor. Link closure is calculated from road elevation, not this shading.
-    map.append(svg('path',{d:'M325 0 C390 100 350 200 325 280 S295 360 310 420',fill:'none',stroke:'#f0ddd4','stroke-width':18 + level * 75,opacity:'.65'}));
-    map.append(svg('text',{x:18,y:409,fill:'#6b6862','font-size':10},'Shaded corridor is illustrative; link elevations determine closures.'));
+    map.append(svg('path',{d:'M325 0 C390 100 350 200 325 280 S295 360 310 420',fill:'none',stroke:'#24383e','stroke-width':18 + level * 75,opacity:'.65'}));
+    map.append(svg('text',{x:18,y:409,fill:'#a3a69a','font-size':10},'Shaded corridor is illustrative; link elevations determine closures.'));
     M.edges.forEach((e,i) => {
       const a = M.nodes[e.a], b = M.nodes[e.b];
-      map.append(svg('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:result.closed[i] ? '#a94f32' : '#998c77','stroke-width':result.closed[i] ? 2.6 : 1.5,'stroke-dasharray':result.closed[i] ? '5 4' : 'none'}));
+      map.append(svg('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:result.closed[i] ? '#8cc7d9' : '#757a6e','stroke-width':result.closed[i] ? 2.6 : 1.5,'stroke-dasharray':result.closed[i] ? '5 4' : 'none'}));
     });
     function drawRoute(ids, baseline) {
       if(ids.length < 2) return;
-      map.append(svg('polyline',{points:ids.map(id => M.nodes[id].x+','+M.nodes[id].y).join(' '),fill:'none',stroke:baseline ? '#6b6862' : '#23211e','stroke-width':baseline ? 6 : 3.5,'stroke-dasharray':baseline ? '2 7' : 'none','stroke-linecap':'round','stroke-linejoin':'round'}));
+      map.append(svg('polyline',{points:ids.map(id => M.nodes[id].x+','+M.nodes[id].y).join(' '),fill:'none',stroke:baseline ? '#a3a69a' : '#ecebe3','stroke-width':baseline ? 6 : 3.5,'stroke-dasharray':baseline ? '2 7' : 'none','stroke-linecap':'round','stroke-linejoin':'round'}));
     }
     drawRoute(M.route(dry, selected),true); drawRoute(M.route(result, selected),false);
     M.nodes.forEach(n => {
       const hospital = M.hospitals.some(h => h.id === n.id), unreachable = !Number.isFinite(result.dist[n.id]);
-      if (n.id === selected) map.append(svg('circle',{cx:n.x,cy:n.y,r:15,fill:'none',stroke:'#a94f32','stroke-width':2}));
-      const shape = hospital ? svg('rect',{x:n.x-11,y:n.y-11,width:22,height:22,rx:4,fill:n.id === offline ? '#f2ede4' : '#23211e',stroke:'#23211e'}) : svg('circle',{cx:n.x,cy:n.y,r:4+Math.sqrt(n.population)/10,fill:unreachable ? '#f0ddd4' : '#faf7f2',stroke:unreachable ? '#a94f32' : '#6b6862','stroke-width':1.5});
+      if (n.id === selected) map.append(svg('circle',{cx:n.x,cy:n.y,r:15,fill:'none',stroke:'#8cc7d9','stroke-width':2}));
+      const shape = hospital ? svg('rect',{x:n.x-11,y:n.y-11,width:22,height:22,fill:n.id === offline ? '#1f231e' : '#ecebe3',stroke:'#ecebe3'}) : svg('circle',{cx:n.x,cy:n.y,r:4+Math.sqrt(n.population)/10,fill:unreachable ? '#24383e' : '#131512',stroke:unreachable ? '#8cc7d9' : '#a3a69a','stroke-width':1.5});
       shape.append(svg('title',{},n.name + (hospital ? (n.id === offline ? ': offline' : ': operating') : ': '+fmt(n.population)+' residents')));map.append(shape);
-      if(hospital || unreachable) map.append(svg('text',{x:n.x,y:n.y+4,'text-anchor':'middle','font-size':hospital ? 12 : 11,'font-weight':700,fill:hospital && n.id !== offline ? '#fff' : '#a94f32'},hospital ? (n.id === offline ? '×' : 'H') : '×'));
+      if(hospital || unreachable) map.append(svg('text',{x:n.x,y:n.y+4,'text-anchor':'middle','font-size':hospital ? 12 : 11,'font-weight':700,fill:hospital && n.id !== offline ? '#1a1d19' : '#8cc7d9'},hospital ? (n.id === offline ? '×' : 'H') : '×'));
     });
     const node = M.nodes[selected], time = result.dist[selected], destination = M.nodes[result.target[selected]];
     $('route-summary').textContent = node.name + ' · ' + fmt(node.population) + ' residents. Dry: ' + dry.dist[selected] + ' min. ' + (Number.isFinite(time) ? 'Now: ' + time + ' min to ' + destination.name + ' (' + (time-dry.dist[selected]) + ' min added). ' + (time <= limit ? 'Within' : 'Outside') + ' the ' + limit + '-minute threshold.' : 'Now: isolated. No route to an operating hospital.');
